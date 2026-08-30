@@ -18,15 +18,13 @@
     <meta property="og:site_name" content="E+DEV">
 
     <!-- Enlace al archivo CSS externo -->
-    <link rel="stylesheet" href="assets/style/form-Style.css">
-    
-    
+    <link rel="stylesheet" href="assets/style/style.css">
 </head>
 <body>
-<header class="header" id="index">
+<header class="header" id="index" style="height:auto; padding-top:0;">
         <div class="top">
             <h1 class="h1">
-                <a href="index.html">Edward Salguera <span class="logo-Span">Portfolio</span></a>
+                <a href="index.html">E<span class="logo-Span">+</span>DEV</a>
             </h1>
             <!-- Ícono de Menú Hamburguesa -->
             <button id="menu-toggle" aria-label="Toggle navigation" class="menu-button">
@@ -38,12 +36,16 @@
             </button>
             <nav id="main-nav">
                 <a class="active" href="index.html">Inicio</a>
-                <a class="active" href="#services">Servicios</a>
-                <a class="active" href="#projects">Desarrollo</a>
-                <a class="active" href="#gallery">Galería</a>
+                <a class="active" href="index.html#services">Servicios</a>
+                <a class="active" href="desarrollo.html">Desarrollo</a>
+                <a class="active" href="fotografia.html">Fotografía</a>
             </nav>
         </div>
 </header>
+<main>
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="index.html">← Volver al inicio</a>
+    </nav>
     <section id="contact-form" class="raleway-font">
         <h2 class="h2">Hablemos de tu Proyecto</h2>
         <div class="form-container quicksand-font">
@@ -72,16 +74,42 @@
             </form>
         </div>
     </section>
+</main>
     <footer>
     <h2 id="Contact" class="h2 raleway-font">Contacto</h2>
     <div class="footer-contact">
-        <a href="mailto:salgueragonzaleze4@gmail.com"><img src="assets/img/icons/mail.png" alt="mail"></a>
-        <a href="linkedin"><img src="assets/img/icons/linkedin.png" alt="linkedin"></a>
-        <a href="form.html"><img src="assets/img/icons/contact.png" alt="contacto"></a>
-        <article>
-            &copy; 2025 Edward Salguera. Todos los derechos reservados.
+        <a href="mailto:salgueragonzaleze4@gmail.com" aria-label="Email">
+            <svg class="footer-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+            </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/edward-salguera-242005224/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg class="footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+        </a>
+        <a href="fotografia.html" aria-label="Fotografía">
+            <svg class="footer-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z" />
+            </svg>
+        </a>
+        <article class="footer-a">
+            &copy;<a href="index.html">E<span class="logo-Span">+</span>DEV</a>. Todos los derechos reservados.
         </article>
 </footer>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const menuToggle = document.getElementById('menu-toggle');
+        const mainNav = document.getElementById('main-nav');
+        const header = document.querySelector('header');
+        menuToggle.addEventListener('click', () => header.classList.toggle('menu-open'));
+        mainNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => header.classList.remove('menu-open'));
+        });
+    });
+</script>
 <script type="module" src="assets/js/nav-scroll.js"></script>
+<script type="module" src="assets/js/newTabLoad.js"></script>
 </body>
 </html>

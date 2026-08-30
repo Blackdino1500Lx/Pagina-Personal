@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Calcula opacidad en base al scroll (máximo 0.95)
     const maxOpacity = 1;
-    const opacity = Math.min(scrollY / 400, maxOpacity);
+    const opacity = Math.min(scrollY / 100, maxOpacity);
 
     // Calcula color base y aplica opacidad
     const baseColor = "110, 164, 191"; // RGB del steel-blue

@@ -177,78 +177,131 @@ a.bts2:hover {
 .services {
     display: grid;
     grid-template-columns: repeat(1, 1fr); /* 1 columna en móvil */
-    gap: 1.5rem;
+    gap: 1.75rem;
     justify-items: center;
-    max-width: 75rem;    
-    margin: 0 auto;        
+    max-width: 60rem;
+    margin: 0 auto;
     padding: 2rem 1rem;
 }
 
-
-.child-div-flip {
-    /* Toman 100% del contenedor (menos padding) */
-    width: 100%; 
-    max-width: 30rem; /* Límite para que no sean demasiado anchas en tablets */
-    height: 14rem; /* Altura ajustada */
-    perspective: 1000px;
-    margin: 0 auto;
-    position: relative;
-}
-
-.child-inner {
+/* ===== SERVICE CARD ===== */
+.service-card {
     width: 100%;
-    height: 100%;
+    max-width: 24rem;
+    background: var(--steel-blue);
     position: relative;
-    transform-style: preserve-3d;
-    transition: transform 0.999s;
-}
-
-.child-div-flip.flipped .child-inner {
-    transform: rotateY(180deg);
-}
-
-.child-front,
-.child-back {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-    top: 0;
-    left: 0;
-    border-radius: 10px;
+    border-radius: 14px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--dark-plum);
+    padding: 2.5rem 1.75rem;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    padding: 1rem;
-}
-
-.child-front {
-    background-color: var(--pale-aqua);
-    color: #fff;
-    font-size: 1rem;
-    transform: rotateY(0deg);
-}
-
-.child-back {
-    background-color: var(--steel-blue);
-    color: #fff;
-    font-size: 1rem;
-    transform: rotateY(180deg);
-}
-
-.icon {
-    width: 2.8rem;
-    height: 2.8rem;
-    margin: 0 auto 0.5rem;
-    stroke: #fff;
-    color: #fff;
-    filter: none;
-}
-.content-p {
-    font-size: 0.9rem;
     text-align: center;
-    font-weight: bold;
+    gap: 0.6rem;
+    transition: transform 0.4s ease;
+}
+
+.service-card .border {
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--pale-aqua);
+    opacity: 0;
+    border-radius: 14px;
+    transform: rotate(8deg);
+    transition: all 0.5s ease-in-out;
+    pointer-events: none;
+}
+
+.service-card:hover,
+.service-card:focus-visible {
+    transform: scale(1.03);
+}
+.service-card:hover .border,
+.service-card:focus-visible .border {
+    inset: 10px;
+    opacity: 1;
+    transform: rotate(0);
+}
+
+.service-icon {
+    width: 3rem;
+    height: 3rem;
+    stroke: var(--dark-plum);
+    transform: rotate(-8deg) scale(0.95);
+    transition: transform 0.4s ease;
+}
+.service-card:hover .service-icon,
+.service-card:focus-visible .service-icon {
+    transform: scale(1.1) rotate(0deg);
+    
+}
+
+.service-title {
+    font-family: "Raleway", sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0.25rem 0 0;
+}
+
+.service-tagline {
+    font-size: 0.92rem;
+    color: var(--dark-plum);
+    line-height: 1.55;
+    margin: 0;
+}
+
+.service-cta {
+    margin-top: 0.6rem;
+    font-family: "Raleway", sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+    border-bottom: 1px solid var(--pale-aqua);
+    padding-bottom: 2px;
+}
+
+/* Chips secundarios: enlazan a las secciones dentro de desarrollo.html */
+.service-subtags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+    max-width: 40rem;
+    margin: -0.5rem auto 0;
+}
+.service-subtags-label {
+    width: 100%;
+    text-align: center;
+    font-family: "Raleway", sans-serif;
+    font-size: 0.85rem;
+    color: var(--jet);
+    opacity: 0.75;
+    margin-bottom: 0.25rem;
+}
+.service-subtag {
+    font-size: 0.8rem;
+    font-family: "Raleway", sans-serif;
+    background: var(--light-cream);
+    color: var(--indigo);
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+.service-subtag:hover {
+    background: var(--pale-aqua);
+    color: #fff;
+}
+
+@media (min-width: 768px) {
+    .services {
+        grid-template-columns: repeat(2, 1fr);
+        align-items: stretch;
+    }
 }
 
 /* --- SECCIONES PROYECTOS Y GALERÍA --- */
@@ -458,7 +511,7 @@ footer article {
     
     /* Header/Top Bar */
     header {
-        height: 50rem;
+        height: 30rem;
         padding-top: 7rem;
     }
     
@@ -507,23 +560,6 @@ footer article {
         font-size: 1.2rem;
     }
     
-    /* Servicios (Vuelve a 2 columnas) */
-    .services {
-       display: flex;
-       flex-direction: row;
-       max-width: 90%;
-       align-items: center;
-    }
-    
-    .child-div-flip {
-        width: 20rem; /* Ancho ajustado para escritorio */
-        height: 16rem;
-    }
-    
-    .icon {
-        max-width: 4rem;
-    }
-
     /* Galerías (Vuelve a 2 columnas) */
     .child-container {
         grid-template-columns: repeat(2, 1fr);
@@ -552,5 +588,424 @@ footer article {
     }
     .footer-contact {
         flex-direction: row;
+    }
+}
+
+/* ============================================================
+   PÁGINAS DE SERVICIO (desarrollo.html / fotografia.html)
+   ============================================================ */
+
+.breadcrumb {
+    max-width: 50rem;
+    margin: 7rem auto 0;
+    padding: 0 1.25rem;
+}
+.breadcrumb a {
+    color: var(--indigo);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-family: "Raleway", sans-serif;
+    font-weight: 600;
+}
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.page-hero {
+    padding: 2rem 1.25rem 1rem;
+    max-width: 50rem;
+    margin: 0 auto;
+    text-align: center;
+}
+.page-hero h1 {
+    font-family: "Raleway", sans-serif;
+    color: var(--dark-plum);
+    font-size: 1.9rem;
+    line-height: 1.3;
+    margin-top: 2rem;
+    margin-bottom: 0.85rem;
+}
+.page-hero p {
+    color: var(--jet);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    max-width: 42rem;
+    margin: 0 auto;
+}
+
+.page-section {
+    max-width: 50rem;
+    margin: 0 auto 2.75rem;
+    padding: 0 1.25rem;
+    scroll-margin-top: 6rem;
+}
+.page-section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+}
+.page-section-icon {
+    width: 2.4rem;
+    height: 2.4rem;
+    flex-shrink: 0;
+    stroke: var(--indigo);
+    text-align: center;
+}
+.page-section h2 {
+    font-family: "Raleway", sans-serif;
+    color: var(--dark-plum);
+    font-size: 1.5rem;
+    margin: 0 auto;
+    
+}
+.page-section p {
+    color: var(--jet);
+    line-height: 1.8;
+    margin: 0 0 1rem;
+}
+.page-section ul {
+    color: var(--jet);
+    line-height: 1.85;
+    padding-left: 1.35rem;
+    margin: 0 0 1rem;
+}
+.page-section ul li strong {
+    color: var(--dark-plum);
+}
+
+.page-cta {
+    display: inline-block;
+    margin-top: 0.5rem;
+    background: var(--indigo);
+    color: #fff;
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: "Raleway", sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.page-cta:hover {
+    background: var(--dark-plum);
+    transform: translateY(-2px);
+}
+.page-cta-wrap {
+    text-align: center;
+    padding: 1rem 1.25rem 3rem;
+}
+.page-cta-wrap p {
+    color: var(--jet);
+    margin-bottom: 1rem;
+}
+
+/* ===== FILTRO SWITCH ===== */
+/* ===== FILTRO SWITCH ===== */
+.filter-switch {
+    border: 2px solid var(--steel-blue);
+    border-radius: 30px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 60px; /* Aumentado de 50px a 60px */
+    width: 100%;
+    max-width: 100%; /* Cambiado de 85% a 100% */
+    overflow: hidden;
+    background: var(--mint-cream);
+    margin: 0 auto 2rem;
+    padding: 4px; /* Añadido padding interno */
+}
+
+.filter-switch input {
+    display: none;
+}
+
+.filter-switch label {
+    flex: 1;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    border-radius: 30px;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 8px 6px; /* Aumentado padding horizontal */
+    white-space: normal; /* Cambiado de nowrap a normal */
+    word-break: break-word; /* Permite romper palabras si es necesario */
+    color: var(--jet);
+    line-height: 1.2; /* Añadido para mejor legibilidad */
+    min-height: 40px; /* Altura mínima para las etiquetas */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.filter-switch .background {
+    position: absolute;
+    width: calc(25% - 8px); /* Ajustado para dar espacio */
+    height: calc(100% - 8px); /* Altura relativa al contenedor */
+    background: linear-gradient(135deg, var(--indigo), var(--dark-plum));
+    top: 4px;
+    left: 4px;
+    border-radius: 30px;
+    transition: left 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 2px 8px rgba(65, 51, 122, 0.3);
+}
+
+/* Posiciones para cada opción */
+#option1:checked ~ .background {
+    left: 1%;
+}
+#option2:checked ~ .background {
+    left: 26%;
+}
+#option3:checked ~ .background {
+    left: 50%;
+}
+#option4:checked ~ .background {
+    left: 75%;
+}
+
+/* Estilos para las etiquetas seleccionadas */
+#option1:checked + label[for="option1"],
+#option2:checked + label[for="option2"],
+#option3:checked + label[for="option3"],
+#option4:checked + label[for="option4"] {
+    color: var(--light-cream);
+    font-weight: bold;
+}
+
+/* Estilos para las etiquetas no seleccionadas */
+#option1:not(:checked) + label[for="option1"],
+#option2:not(:checked) + label[for="option2"],
+#option3:not(:checked) + label[for="option3"],
+#option4:not(:checked) + label[for="option4"] {
+    color: var(--jet);
+}
+
+/* Efecto hover en las etiquetas */
+.filter-switch label:hover:not(:checked) {
+    color: var(--indigo);
+    font-weight: 500;
+}
+
+/* ===== TABS - Sistema de pestañas ===== */
+.tab-content {
+    margin-top: 1.5rem;
+    position: relative;
+}
+
+.tab-panel {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Ajustes para el contenedor del filtro */
+#web {
+    padding-top: 1rem;
+}
+
+/* Scroll suave al cambiar de pestaña */
+.tab-panel {
+    scroll-margin-top: 6rem;
+}
+
+/* ===== RESPONSIVE PARA PANTALLAS PEQUEÑAS ===== */
+@media (max-width: 768px) {
+    .filter-switch {
+        height: auto; /* Altura automática */
+        min-height: 55px;
+        flex-wrap: nowrap;
+        border-radius: 20px;
+        padding: 4px;
+    }
+
+    .filter-switch label {
+        font-size: 11px;
+        padding: 6px 4px;
+        min-height: 35px;
+        line-height: 1.1;
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    .filter-switch .background {
+        width: calc(25% - 6px);
+        height: calc(100% - 6px);
+        top: 3px;
+        left: 3px;
+        border-radius: 20px;
+    }
+
+    /* Ajustar posiciones para móvil */
+    #option1:checked ~ .background { left: 0.5%; }
+    #option2:checked ~ .background { left: 24.5%; }
+    #option3:checked ~ .background { left: 48.5%; }
+    #option4:checked ~ .background { left: 72.5%; }
+}
+
+@media (max-width: 480px) {
+    .filter-switch {
+        border-radius: 15px;
+        padding: 3px;
+        min-height: 50px;
+    }
+
+    .filter-switch label {
+        font-size: 9px;
+        padding: 4px 2px;
+        min-height: 30px;
+        letter-spacing: -0.2px;
+    }
+
+    .filter-switch .background {
+        width: calc(25% - 4px);
+        height: calc(100% - 4px);
+        top: 2px;
+        left: 2px;
+        border-radius: 15px;
+    }
+
+    #option1:checked ~ .background { left: 0.3%; }
+    #option2:checked ~ .background { left: 24.3%; }
+    #option3:checked ~ .background { left: 48.3%; }
+    #option4:checked ~ .background { left: 72.3%; }
+}
+
+/* Para pantallas muy pequeñas (menos de 360px) */
+@media (max-width: 360px) {
+    .filter-switch label {
+        font-size: 8px;
+        padding: 3px 1px;
+        min-height: 28px;
+    }
+    
+    .filter-switch {
+        min-height: 45px;
+        border-radius: 12px;
+    }
+    
+    .filter-switch .background {
+        border-radius: 12px;
+    }
+}
+
+/* ===== ACORDEÓN DE FOTOGRAFÍA ===== */
+.photo-section {
+    max-width: 50rem;
+    margin: 0 auto 1.25rem;
+    border: 1px solid rgba(51, 30, 54, 0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+}
+.photo-section-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.4rem;
+    cursor: pointer;
+    background: var(--mint-cream);
+    border: none;
+    text-align: left;
+    font: inherit;
+}
+.photo-section-header h3 {
+    margin: 0;
+    font-family: "Raleway", sans-serif;
+    color: var(--dark-plum);
+    font-size: 1.15rem;
+}
+.photo-section-toggle {
+    flex-shrink: 0;
+    font-family: "Raleway", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--indigo);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+.photo-section-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+}
+.photo-section.open .photo-section-body {
+    max-height: 45rem;
+}
+.photo-section-inner {
+    padding: 1.25rem 1.4rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.photo-section-image {
+    width: 100%;
+    height: 15rem;
+    border-radius: 10px;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+}
+.photo-section-text p {
+    color: var(--jet);
+    line-height: 1.75;
+    margin: 0 0 0.85rem;
+}
+.photo-section-link {
+    display: inline-block;
+    font-family: "Raleway", sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--indigo);
+    text-decoration: none;
+}
+.photo-section-link:hover {
+    text-decoration: underline;
+}
+.photo-note {
+    max-width: 50rem;
+    margin: 0 auto 2.75rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--light-cream);
+    border-radius: 12px;
+    color: var(--jet);
+    line-height: 1.75;
+}
+
+@media (min-width: 768px) {
+    .page-hero {
+        padding: 3rem 1.5rem 1.5rem;
+    }
+    .page-hero h1 {
+        font-size: 2.4rem;
+    }
+    .photo-section-inner {
+        flex-direction: row;
+        align-items: center;
+    }
+    .photo-section-image {
+        width: 42%;
+        height: 13rem;
     }
 }
