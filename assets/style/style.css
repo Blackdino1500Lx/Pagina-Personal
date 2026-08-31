@@ -404,7 +404,7 @@ a.bts2:hover {
 button.btn-project {
     display: flex;
     align-items: center;
-    background-color: var(--indigo);
+    background: linear-gradient(135deg, var(--indigo), var(--dark-plum));
     color: var(--mint-cream);
     border: none;
     border-radius: 5px;
@@ -417,52 +417,279 @@ button.btn-project {
     justify-content: center;
     /* Ajuste para móvil */
     margin-top: 1rem; 
+    transition: background 1.5s ease, transform 0.2s ease;
+}
+button.btn-project:hover {
+    background: linear-gradient(190deg, var(--indigo), var(--dark-plum));
+    transform: translateY(-2px);
 }
 
+/* Estilos del footer - Versión definitiva */
+/* ============================================
+   FOOTER - Estilos completos
+   ============================================ */
 
-/* Footer (Asegurar que sea vertical y centrado en móvil) */
-footer{
-    background-color: var(--indigo);
+/* ============================================
+   FOOTER - Estilos completos CORREGIDOS
+   ============================================ */
+
+footer {
+    background: linear-gradient(135deg, var(--indigo), var(--dark-plum));
     color: var(--mint-cream);
+    width: 100%;
+    padding: 48px 32px 24px;
+    margin-top: 32px;
+    display: block;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 16px;
+}
+
+/* Título Contacto */
+#Contact {
+    color: var(--mint-cream);
+    margin-bottom: 2rem;
+    text-align: center;
+    font-size: 1.8rem;
+    font-family: 'Raleway', sans-serif;
+}
+
+/* ===== Grid principal - CORREGIDO ===== */
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem;
+    padding: 0 0 40px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    width: 100%;
+    min-height: auto; /* IMPORTANTE: Elimina altura fija */
+    height: auto; /* IMPORTANTE: Permite que crezca */
+    overflow: visible; /* IMPORTANTE: Muestra todo el contenido */
+}
+
+/* ===== Columna de marca ===== */
+.footer-brand {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin-top: 2rem;
-    width: 100%;
-    height: auto; /* Altura auto para adaptarse al contenido */
-    padding: 2rem 1rem;
-    text-align: center;
+    align-items: flex-start;
+    min-width: 0;
+    height: auto; /* Permite que crezca */
 }
-#Contact{
+
+.footer-brand-name {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
     color: var(--mint-cream);
-    margin-bottom: 1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
 }
+
+.footer-brand-name .logo-Span {
+    color: var(--gold);
+}
+
+.footer-brand-sub {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.footer-desc {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    font-weight: 400;
+    color: var(--mint-cream);
+    opacity: 0.8;
+    margin: 0;
+    max-width: 100%;
+}
+
+/* ===== Columnas de enlaces ===== */
+.footer-col {
+    min-width: 0;
+    height: auto; /* Permite que crezca */
+}
+
+.footer-col h3 {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    font-weight: 600;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.footer-col ul li a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    color: var(--mint-cream);
+    opacity: 0.75;
+    transition: all 0.2s;
+    font-weight: 400;
+    display: inline-block;
+}
+
+.footer-col ul li a:hover {
+    opacity: 1;
+    color: var(--gold);
+}
+
+/* ===== Íconos de contacto - CORREGIDO ===== */
+.footer-contact-wrapper {
+    max-width: 1200px;
+    margin: 24px auto 0;
+    padding: 24px 0 0;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    min-height: auto; /* IMPORTANTE: Elimina altura fija */
+    height: auto; /* IMPORTANTE: Permite que crezca */
+    overflow: visible; /* IMPORTANTE: Muestra todo el contenido */
+}
+
 .footer-contact {
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap; /* Permitir que los íconos se envuelvan si es necesario */
-}
-footer img{
-    width: 2.5rem;
-    filter: invert();
-    margin: 0.5rem 1rem;
-}
-.footer-icon {
-    width: 2.5rem;
-    height: 2.5rem;
-    stroke: var(--mint-cream);
-    color: var(--mint-cream);
-    margin: 0.5rem 1rem;
-    display: block;
-    transition: opacity 0.2s ease;
-}
-footer a:hover .footer-icon {
-    opacity: 0.7;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: auto;
+    height: auto;
 }
 
+footer a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 0.25rem;
+}
+
+footer a:hover .footer-icon {
+    transform: scale(1.2);
+    stroke: var(--gold);
+    color: var(--gold);
+}
+
+footer a:hover img.footer-icon {
+    filter: invert(0.8) sepia(1) saturate(3) hue-rotate(10deg);
+}
+
+/* ===== Footer bottom ===== */
+.footer-bottom {
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    font-family: 'Inconsolata', monospace;
+    width: 100%;
+}
+
+.footer-bottom span {
+    color: var(--gold);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+/* Tablets y pantallas medianas */
+@media (max-width: 900px) {
+    footer {
+        padding: 40px 24px 20px;
+    }
+    
+    .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        padding: 0 0 32px 0;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-desc {
+        text-align: center;
+    }
+}
+
+/* Móviles */
+@media (max-width: 600px) {
+    footer {
+        padding: 32px 16px 16px;
+        margin-top: 24px;
+    }
+
+    #Contact {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 0 0 0 0;
+    }
+
+    .footer-brand {
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-col {
+        text-align: center;
+    }
+
+    .footer-col ul {
+        align-items: center;
+    }
+
+    .footer-contact-wrapper {
+        margin: 16px auto 0;
+        padding: 16px 0 0;
+    }
+
+    .footer-contact {
+        gap: 0.25rem;
+    }
+    footer img.footer-icon {
+        width: 2rem;
+        height: 2rem;
+        margin: 0 0.25rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+        padding-top: 16px;
+        font-size: 0.65rem;
+        margin-top: 16px;
+    }
+}
 /* Sección Sobre Mí */
 .about {
     padding: 3.5rem 1.5rem 2rem;
@@ -595,27 +822,12 @@ footer article {
    PÁGINAS DE SERVICIO (desarrollo.html / fotografia.html)
    ============================================================ */
 
-.breadcrumb {
-    max-width: 50rem;
-    margin: 7rem auto 0;
-    padding: 0 1.25rem;
-}
-.breadcrumb a {
-    color: var(--indigo);
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-family: "Raleway", sans-serif;
-    font-weight: 600;
-}
-.breadcrumb a:hover {
-    text-decoration: underline;
-}
-
 .page-hero {
     padding: 2rem 1.25rem 1rem;
     max-width: 50rem;
     margin: 0 auto;
     text-align: center;
+    margin-top: 8rem;
 }
 .page-hero h1 {
     font-family: "Raleway", sans-serif;
@@ -677,7 +889,7 @@ footer article {
 .page-cta {
     display: inline-block;
     margin-top: 0.5rem;
-    background: var(--indigo);
+    background: linear-gradient(135deg, var(--indigo), var(--dark-plum));
     color: #fff;
     padding: 0.85rem 2rem;
     border-radius: 8px;
@@ -685,10 +897,10 @@ footer article {
     font-family: "Raleway", sans-serif;
     font-weight: 700;
     font-size: 0.95rem;
-    transition: background 0.2s ease, transform 0.2s ease;
+    transition: background 1.5s ease, transform 0.2s ease;
 }
 .page-cta:hover {
-    background: var(--dark-plum);
+    background: linear-gradient(190deg, var(--indigo), var(--dark-plum));
     transform: translateY(-2px);
 }
 .page-cta-wrap {
@@ -700,7 +912,6 @@ footer article {
     margin-bottom: 1rem;
 }
 
-/* ===== FILTRO SWITCH ===== */
 /* ===== FILTRO SWITCH ===== */
 .filter-switch {
     border: 2px solid var(--steel-blue);

@@ -1,6 +1,13 @@
-/* Variables y Tipografías */
+/* ============================================
+   FORM-Style.css - Estilos específicos para form.html
+   ============================================ */
+
+/* Importar las mismas fuentes que el proyecto principal */
 @import url('https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
 
+/* ============================================
+   VARIABLES - Mismas que en style.css
+   ============================================ */
 :root {
     --dark-plum: #331E36;
     --indigo: #41337A;
@@ -9,264 +16,718 @@
     --light-cream: #ECFEE8;
     --mint-cream: #F5FFFA;
     --jet: #333333;
+    --gold: #d4af37;
 }
 
-/* Tipografías */
+/* ============================================
+   TIPOGRAFÍAS - Mismas que en style.css
+   ============================================ */
 .raleway-font {
     font-family: "Raleway", sans-serif;
+}
+.monsieur-la-doulaise-regular {
+    font-family: "Monsieur La Doulaise", cursive;
 }
 .quicksand-font {
     font-family: "Quicksand", sans-serif;
 }
 
-/* Base */
+/* ============================================
+   RESET Y BASE - Mismo que en style.css
+   ============================================ */
+html {
+    box-sizing: border-box;
+    background-color: var(--mint-cream);
+    scroll-behavior: smooth;
+}
+*, *::before, *::after {
+    box-sizing: inherit;
+}
 body {
     margin: 0;
     font-family: "Quicksand", sans-serif;
+    font-weight: 500;
     background-color: var(--mint-cream);
     color: var(--jet);
     padding-top: 2rem;
 }
 
+/* ============================================
+   HEADER Y NAVEGACIÓN - Mismo que en style.css
+   ============================================ */
 header {
-/* Ajuste para móvil */
-height: 30rem; 
-padding-top: 5rem;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: flex-start;
+    height: 30rem;
+    padding-top: 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
 }
- 
+
 .top {
-position: fixed;
-top: 0;
-width: 100%;
-height: 5rem; 
-display: flex;
-justify-content: space-between;
-align-items: center; 
-padding: 0 1rem; 
-z-index: 10;
-transition: background-color 0.3s ease;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem;
+    z-index: 10;
+    transition: background-color 0.3s ease;
 }
 
 /* Títulos del Logo */
 .h1 a {
-text-decoration: none;
-color: var(--dark-plum);
+    text-decoration: none;
+    color: var(--dark-plum);
 }
 h1 {
-padding: 0;
-margin: 0;
-font-size: 1.5rem;
+    padding: 0;
+    margin: 0;
+    font-size: 1.5rem;
 }
 .logo-Span {
-font-size: 1rem;
-display: inline-block;
+    color: var(--pale-aqua);
+    display: inline-block;
 }
 
-
-
+/* Menú Hamburguesa */
 .menu-button {
-background: none;
-border: none;
-cursor: pointer;
-padding: 0.5rem;
-display: block; /* Visible en móvil por defecto */
-z-index: 11; 
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    display: block;
+    z-index: 11;
 }
 
 nav {
-/* Estado inicial: Oculto en móvil */
-display: none; 
+    display: none;
 }
 
-/* Estilo de la navegación al abrirse en móvil */
 header.menu-open nav {
-display: flex;
-flex-direction: column;
-position: fixed;
-top: 0;
-left: 0;
-width: 100%;
-height: 100vh;
-background-color: rgba(245, 255, 250, 0.95); /* var(--mint-cream) con transparencia */
-z-index: 9;
-align-items: center;
-justify-content: center;
-gap: 3rem;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(245, 255, 250, 0.95);
+    z-index: 9;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
 }
 
 header.menu-open nav a {
-font-size: 1.8rem;
-color: var(--dark-plum);
+    font-size: 1.8rem;
+    color: var(--dark-plum);
+    text-decoration: none;
+    font-family: "Quicksand", sans-serif;
+    font-weight: 600;
 }
 
-
-
-
-
-
-@media (min-width: 768px) {
-
-/* Header/Top Bar */
-header {
-height: 0;
-padding-top: 7rem;
+/* ============================================
+   BREADCRUMB
+   ============================================ */
+.breadcrumb {
+    max-width: 600px;
+    margin: 6rem auto 1rem;
+    padding: 0 1rem;
 }
 
-.top {
-padding: 0 2rem;
+.breadcrumb a {
+    color: var(--indigo);
+    text-decoration: none;
+    font-family: "Quicksand", sans-serif;
+    font-weight: 600;
+    transition: color 0.3s;
 }
 
-/* Ocultar el botón de menú en escritorio */
-.menu-button {
-display: none;
+.breadcrumb a:hover {
+    color: var(--dark-plum);
 }
 
-nav {
-/* Mostrar navegación en escritorio y establecer su layout original */
-display: flex; 
-flex-direction: row;
-position: static;
-height: auto;
-width: auto;
-background-color: transparent;
-z-index: 10;
-align-items: center;
-justify-content: flex-end;
-gap: 2rem;
-margin-right: 1rem;
-}
-
-nav a {
-font-size: 1.2rem;
-color: var(--jet); 
-}
-
-}
-
-
-.h2{
+/* ============================================
+   TÍTULO H2 - Mismo que en style.css
+   ============================================ */
+.h2 {
     text-align: center;
+    color: var(--jet);
+    font-size: 2rem;
+    font-family: "Raleway", sans-serif;
+    margin-top: 10rem;
 }
+
+/* ============================================
+   FORMULARIO ESTILO UIVERSE - Integración
+   ============================================ */
+
+/* Contenedor principal del formulario */
 .form-container {
     max-width: 500px;
-    margin: 0 auto;
+    margin: 0 auto 2rem;
     padding: 2rem;
-    background-color: var(--light-cream);
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(51, 30, 54, 0.1); /* Sombra basada en dark-plum */
+    border-radius: 20px;
+    background-color: #fff;
+    box-shadow: 0 5px 15px rgba(51, 30, 54, 0.1);
+    position: relative;
 }
 
-.form-group {
-    margin-bottom: 1.2rem;
+/* El formulario en sí */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 100%;
+    background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+    position: relative;
 }
 
-label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 700;
-    color: var(--dark-plum);
+/* Título del formulario */
+.form .title {
+    font-size: 28px;
+    color: var(--indigo);
+    font-weight: 600;
+    letter-spacing: -1px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-left: 30px;
+    margin: 0 0 10px 0;
     font-family: "Raleway", sans-serif;
 }
 
-input[type="text"],
-input[type="email"],
-textarea {
+.form .title::before,
+.form .title::after {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    left: 0px;
+    background-color: var(--indigo);
+}
+
+.form .title::before {
+    width: 18px;
+    height: 18px;
+    background-color: var(--indigo);
+}
+
+.form .title::after {
+    width: 18px;
+    height: 18px;
+    animation: pulse 1s linear infinite;
+}
+
+/* Mensaje del formulario */
+.form .message,
+.form .signin {
+    color: rgba(88, 87, 87, 0.822);
+    font-size: 14px;
+    margin: 0 0 10px 0;
+}
+
+.form .signin {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.form .signin a {
+    color: var(--indigo);
+    text-decoration: none;
+}
+
+.form .signin a:hover {
+    text-decoration: underline var(--indigo);
+}
+
+/* Contenedor flex para campos dobles */
+.form .flex {
+    display: flex;
     width: 100%;
-    padding: 0.8rem;
-    border: 2px solid var(--pale-aqua);
-    border-radius: 5px;
+    gap: 6px;
+}
+
+/* Estilos de los labels con efecto flotante */
+.form label {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+/* Inputs con efecto flotante */
+.form label .input {
+    width: 100%;
+    padding: 10px 10px 20px 10px;
+    outline: 0;
+    border: 1px solid rgba(105, 105, 105, 0.397);
+    border-radius: 10px;
+    background-color: #fff;
     font-family: "Quicksand", sans-serif;
     font-size: 1rem;
-    background-color: #fff;
-    transition: border-color 0.3s, box-shadow 0.3s;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
 }
 
-input:focus,
-textarea:focus {
-    border-color: var(--steel-blue);
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(110, 164, 191, 0.2); /* Sombra suave al enfocar */
+.form label .input:focus {
+    border-color: var(--indigo);
+    box-shadow: 0 0 0 3px rgba(65, 51, 122, 0.2);
 }
 
-textarea {
-    resize: vertical;
-    min-height: 150px;
+/* Labels flotantes */
+.form label .input + span {
+    position: absolute;
+    left: 10px;
+    top: 15px;
+    color: grey;
+    font-size: 0.9em;
+    cursor: text;
+    transition: 0.3s ease;
+    pointer-events: none;
+    font-family: "Quicksand", sans-serif;
 }
 
-.submit-button {
-    display: block;
-    width: 100%;
-    padding: 1rem;
-    background-color: var(--indigo);
-    color: var(--mint-cream);
+.form label .input:placeholder-shown + span {
+    top: 15px;
+    font-size: 0.9em;
+}
+
+.form label .input:focus + span,
+.form label .input:not(:placeholder-shown) + span {
+    top: 5px;
+    font-size: 0.7em;
+    font-weight: 600;
+}
+
+.form label .input:focus + span {
+    color: var(--indigo);
+}
+
+.form label .input:not(:placeholder-shown) + span {
+    color: green;
+}
+
+/* Botón de envío */
+.form .submit {
     border: none;
-    border-radius: 5px;
-    font-size: 1.1rem;
-    font-family: "Raleway", sans-serif;
+    outline: none;
+    background-color: var(--indigo);
+    padding: 12px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 16px;
     font-weight: 700;
+    font-family: "Raleway", sans-serif;
     cursor: pointer;
     transition: background-color 0.3s ease;
+    width: 100%;
+    margin-top: 5px;
 }
 
-.submit-button:hover {
-    background-color: var(--dark-plum); /* Oscurecer al pasar el ratón */
+.form .submit:hover {
+    background-color: var(--dark-plum);
 }
 
+/* Animación de pulso */
+@keyframes pulse {
+    from {
+        transform: scale(0.9);
+        opacity: 1;
+    }
+    to {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   FOOTER - Mismo que en style.css
+   ============================================ */
+
+footer {
+    background: linear-gradient(135deg, var(--indigo), var(--dark-plum));
+    color: var(--mint-cream);
+    width: 100%;
+    padding: 48px 32px 24px;
+    margin-top: 32px;
+    display: block;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 16px;
+}
+
+/* Título Contacto */
+#Contact {
+    color: var(--mint-cream);
+    margin-bottom: 2rem;
+    text-align: center;
+    font-size: 1.8rem;
+    font-family: 'Raleway', sans-serif;
+}
+
+/* ===== Grid principal ===== */
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem;
+    padding: 0 0 40px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    width: 100%;
+    min-height: auto;
+    height: auto;
+    overflow: visible;
+}
+
+/* ===== Columna de marca ===== */
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    height: auto;
+}
+
+.footer-brand-name {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--mint-cream);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.footer-brand-name .logo-Span {
+    color: var(--gold);
+}
+
+.footer-brand-sub {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.footer-desc {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    font-weight: 400;
+    color: var(--mint-cream);
+    opacity: 0.8;
+    margin: 0;
+    max-width: 100%;
+}
+
+/* ===== Columnas de enlaces ===== */
+.footer-col {
+    min-width: 0;
+    height: auto;
+}
+
+.footer-col h3 {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    font-weight: 600;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.footer-col ul li a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    color: var(--mint-cream);
+    opacity: 0.75;
+    transition: all 0.2s;
+    font-weight: 400;
+    display: inline-block;
+}
+
+.footer-col ul li a:hover {
+    opacity: 1;
+    color: var(--gold);
+}
+
+/* ===== Íconos de contacto ===== */
+.footer-contact-wrapper {
+    max-width: 1200px;
+    margin: 24px auto 0;
+    padding: 24px 0 0;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    min-height: auto;
+    height: auto;
+    overflow: visible;
+}
+
+.footer-contact {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: auto;
+    height: auto;
+}
+
+.footer-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    stroke: var(--mint-cream);
+    color: var(--mint-cream);
+    margin: 0.5rem 1rem;
+    display: block;
+    transition: .3s;
+    flex-shrink: 0;
+}
+
+footer a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 0.25rem;
+}
+
+footer a:hover .footer-icon {
+    transform: scale(1.2);
+    stroke: var(--gold);
+    color: var(--gold);
+}
+
+footer a:hover img.footer-icon {
+    filter: invert(0.8) sepia(1) saturate(3) hue-rotate(10deg);
+}
+
+footer article {
+    width: 100%;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.footer-a a {
+    text-decoration: none;
+    color: var(--mint-cream);
+}
+
+.footer-a a:hover {
+    text-decoration: underline;
+}
+
+/* ===== Footer bottom ===== */
+.footer-bottom {
+    max-width: 1200px;
+    margin: 24px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    font-family: 'Inconsolata', monospace;
+    padding-top: 24px;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-bottom span {
+    color: var(--gold);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+/* Tablets y pantallas medianas */
+@media (max-width: 900px) {
+    footer {
+        padding: 40px 24px 20px;
+    }
+    
+    .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        padding: 0 0 32px 0;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-desc {
+        text-align: center;
+    }
+}
+
+/* Móviles */
+@media (max-width: 600px) {
+    footer {
+        padding: 32px 16px 16px;
+        margin-top: 24px;
+    }
+
+    #Contact {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 0 0 0 0;
+    }
+
+    .footer-brand {
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-col {
+        text-align: center;
+    }
+
+    .footer-col ul {
+        align-items: center;
+    }
+
+    .footer-contact-wrapper {
+        margin: 16px auto 0;
+        padding: 16px 0 0;
+    }
+
+    .footer-contact {
+        gap: 0.25rem;
+    }
+
+    .footer-icon {
+        width: 2rem;
+        height: 2rem;
+        margin: 0.25rem 0.5rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+        padding-top: 16px;
+        font-size: 0.65rem;
+        margin-top: 16px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE DEL FORMULARIO
+   ============================================ */
 
 @media (min-width: 768px) {
+    /* Header/Top Bar */
+    header {
+        height: 30rem;
+        padding-top: 7rem;
+    }
+    
+    .top {
+        padding: 0 2rem;
+    }
+
+    .menu-button {
+        display: none;
+    }
+    
+    nav {
+        display: flex;
+        flex-direction: row;
+        position: static;
+        height: auto;
+        width: auto;
+        background-color: transparent;
+        z-index: 10;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 2rem;
+        margin-right: 1rem;
+    }
+
+    nav a {
+        font-size: 1.2rem;
+        color: var(--jet);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s;
+    }
+
+    nav a:hover {
+        color: var(--indigo);
+    }
+
     .form-container {
         padding: 3rem;
         max-width: 600px;
     }
+
+    .breadcrumb {
+        margin: 5rem auto 1rem;
+    }
 }
 
-footer{
-background-color: var(--indigo);
-color: var(--mint-cream);
-display: flex;
-flex-direction: column; /* Vertical en móvil */
-align-items: center;
-justify-content: center;
-margin-top: 2rem;
-width: 100%;
-height: auto; 
-padding: 2rem 1rem;
-text-align: center;
-}
-#Contact{
-color: var(--mint-cream);
-margin-bottom: 1rem;
-}
-.footer-contact {
-display: flex;
-flex-direction: row; /* Íconos en fila incluso en móvil */
-justify-content: center;
-align-items: center;
-flex-wrap: wrap; 
-}
-footer img{
-width: 2.5rem; /* Iconos más pequeños en móvil */
-filter: invert();
-margin: 0.5rem 1rem; 
-}
-footer article {
-width: 100%;
-margin-top: 1rem;
-font-size: 0.9rem;
-}
+@media (max-width: 480px) {
+    .form .flex {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .form .title {
+        font-size: 22px;
+        padding-left: 25px;
+    }
+    
+    .form .title::before,
+    .form .title::after {
+        height: 14px;
+        width: 14px;
+    }
+    
+    .form .title::before {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .form .title::after {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .form-container {
+        padding: 1.5rem;
+        margin: 0 1rem 2rem;
+    }
 
-
-@media (min-width: 768px) {
-
-/* Footer */
-footer {
-height: 15rem; /* Altura fija en desktop */
-}
-.footer-contact {
-flex-direction: row;
-}
+    .breadcrumb {
+        margin: 5rem auto 1rem;
+        padding: 0 1rem;
+    }
 }
