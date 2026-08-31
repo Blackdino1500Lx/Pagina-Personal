@@ -23,13 +23,6 @@ const projectData = [
         link: "https://teachnestcr.com"
     },
     {
-        name: "Panel de administracion",
-        tag: "Dashboard",
-        description: "Panel que permite agregar elementos mediante el uso de una base de datos.",
-        image: "assets/img/Panel-Admin.png",
-        link: "#"
-    },
-    {
         name: "Gestion Cultural Alajuelita",
         tag: "App Web",
         description: "Aplicación para la gestión de recursos culturales y administrativos.",
