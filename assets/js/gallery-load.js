@@ -6,25 +6,25 @@ const galleryData = [
     {
         name: "Fotos de Parejas",
         description: "Sesión fotográfica al aire libre capturando momentos románticos.",
-        image: "assets/img/parejas.png", 
+        image: "assets/img/parejas.webp", 
         link: "https://edphotocr.pixieset.com/leoandrosa/"
     },
     {
         name: "Sesion de Bodas",
         description: "Cobertura completa de bodas, desde la ceremonia hasta la recepción.",
-        image: "assets/img/boda.png", 
+        image: "assets/img/boda.webp", 
         link: "https://edphotocr.pixieset.com/joshuaandmonse/" 
     },
     {
         name: "Sesion Familiar",
         description: "Retratos familiares en estudio y exteriores, creando recuerdos duraderos.",
-        image: "assets/img/familiares.png", 
+        image: "assets/img/familiares.webp", 
         link: "https://edphotocr.pixieset.com/familiawilliams/" 
     },
     {
         name: "Sesion de Compromiso",
         description: "Captura de la alegría y emoción de los compromisos matrimoniales.",
-        image: "assets/img/compromiso.png", 
+        image: "assets/img/compromiso.webp", 
         link: "https://edphotocr.pixieset.com/stevenandaimee/" 
     }
 ];

@@ -7,14 +7,14 @@ const projectData = [
         name: "Imperium",
         tag: "E-Commerce",
         description: "Perfumería en línea: catálogo de más de 500 fragancias con filtros, quiz de recomendación y pedidos por WhatsApp.",
-        image: "assets/img/imperium.png",
+        image: "assets/img/imperium.webp",
         link: "https://imperiumcr.com/"
     },
     {
         name: "Secret Garden",
         tag: "Sitio web + Reservas",
         description: "Estética y Yoshimi Nails en un solo sitio: servicios, productos, carrito y agenda de citas en línea.",
-        image: "assets/img/secret-garden.png",
+        image: "assets/img/secret-garden.webp",
         link: "https://sgestetica.beauty/"
     },
     {
@@ -33,35 +33,35 @@ const projectData = [
         name: "KerryCare CR",
         tag: "App Web",
         description: "Servicios de Belleza y Estética. Gestión de citas, productos y servicios. Plataforma para clientes y administradores.",
-        image: "assets/img/kerrycarecr.png",
+        image: "assets/img/kerrycarecr.webp",
         link: "https://kerrycarecr.com/"
     },
     {
         name: "MoonGrow",
         tag: "App Web",
         description: "Fases lunares y riego inteligente de plantas. Calendario lunar interactivo con recomendaciones de riego según la fase de la luna.",
-        image: "assets/img/moongrow.png",
+        image: "assets/img/moongrow.webp",
         link: "https://moongrow.edevcr.com/"
     },
     {
         name: "TeachNest",
         tag: "Plataforma EdTech",
         description: "Plataforma educativa para docentes independientes: gestión de alumnos, prácticas inteligentes y sandbox de matemáticas.",
-        image: "assets/img/teachnest.png",
+        image: "assets/img/teachnest.webp",
         link: "https://teachnestcr.com"
     },
     {
         name: "Gestion Cultural Alajuelita",
         tag: "App Web",
         description: "Aplicación para la gestión de recursos culturales y administrativos.",
-        image: "assets/img/GestAlajuelitaMuni.png",
+        image: "assets/img/GestAlajuelitaMuni.webp",
         link: "https://gestioncultural-alajuelita.netlify.app/"
     },
     {
         name: "Andrea's Body Skin",
         tag: "E-Commerce",
         description: "Sitio web de e-commerce centrado en el cuidado personal y la estética.",
-        image: "assets/img/andrea-body-skin.png",
+        image: "assets/img/andrea-body-skin.webp",
         link: "https://blackdino1500lx.github.io/Andrea-s-Body-Skin/"
     }
     

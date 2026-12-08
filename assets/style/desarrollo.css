@@ -1,0 +1,10 @@
+/* Estilos de desarrollo.html. Se carga después de style.css */
+
+/* Título de cada pestaña (también le dice a Google de qué trata cada parte) */
+.tab-titulo {
+    margin: 0 0 0.75rem;
+    font-family: "Raleway", sans-serif;
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: var(--dark-plum);
+}
