@@ -243,6 +243,10 @@
 
 /* ---------- Escritorio ---------- */
 @media (min-width: 900px) {
+    /* En pantallas anchas caben todas: se reparten a lo ancho.
+       En celular quedan alineadas a la izquierda para poder deslizarlas. */
+    .proyectos-nav-lista { justify-content: space-between; }
+    .proyecto-pill { flex: 1 1 0; text-align: center; }
     .ficha-cabecera { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3rem; }
     .ficha-historia,
     .ficha-funciones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
