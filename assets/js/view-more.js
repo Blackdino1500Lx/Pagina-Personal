@@ -49,20 +49,6 @@ const projectData = [
         description: "Plataforma educativa para docentes independientes: gestión de alumnos, prácticas inteligentes y sandbox de matemáticas.",
         image: "assets/img/teachnest.webp",
         link: "https://teachnestcr.com"
-    },
-    {
-        name: "Gestion Cultural Alajuelita",
-        tag: "App Web",
-        description: "Aplicación para la gestión de recursos culturales y administrativos.",
-        image: "assets/img/GestAlajuelitaMuni.webp",
-        link: "https://gestioncultural-alajuelita.netlify.app/"
-    },
-    {
-        name: "Andrea's Body Skin",
-        tag: "E-Commerce",
-        description: "Sitio web de e-commerce centrado en el cuidado personal y la estética.",
-        image: "assets/img/andrea-body-skin.webp",
-        link: "https://blackdino1500lx.github.io/Andrea-s-Body-Skin/"
     }
     
 ];
