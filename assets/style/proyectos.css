@@ -103,33 +103,17 @@
     object-position: top center;
 }
 
-/* Proyectos privados: panel con candado en lugar de captura */
-.ficha-imagen--privado {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    color: var(--mint-cream);
-    background:
-        radial-gradient(circle at 25% 20%, rgba(120, 213, 206, 0.45), transparent 55%),
-        radial-gradient(circle at 80% 85%, rgba(110, 164, 191, 0.5), transparent 50%),
-        linear-gradient(135deg, var(--indigo), var(--dark-plum));
+/* Proyectos con logo (sin captura): el logo centrado sobre su color de marca */
+.ficha-imagen--logo img {
+    object-fit: contain;
+    object-position: center;
 }
-.caso-candado {
-    display: grid;
-    place-items: center;
-    width: 5rem;
-    height: 5rem;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    background: rgba(255, 255, 255, 0.12);
-}
-.caso-candado svg { width: 2.2rem; height: 2.2rem; }
-.caso-privado-nombre {
-    font-family: "Raleway", sans-serif;
-    font-weight: 800;
-    font-size: 2.25rem;
+.logo-oz { background: #0F172A; }
+.logo-2seller { background: linear-gradient(135deg, #EEF3FF, #DCE7FE); }
+.logo-2seller img {
+    box-sizing: border-box;
+    padding: 16%;
+    filter: drop-shadow(0 12px 24px rgba(37, 99, 235, 0.25));
 }
 
 .caso-tipo {

@@ -1,7 +1,6 @@
 // /assets/js/view-more.js
 
 // Cada tarjeta abre la ficha del proyecto en proyectos.html (#ficha).
-// Proyectos sin "image" son privados: muestran un panel con candado.
 const projectData = [
     {
         name: "Imperium",
@@ -28,12 +27,16 @@ const projectData = [
         name: "OZ — Organizador",
         tag: "Sistema privado",
         description: "Organizador con categorías compartidas, agenda, notas y archivos adjuntos. Cada usuario ve solo lo suyo.",
+        image: "assets/img/oz.webp",
+        logo: "logo-oz",
         ficha: "oz"
     },
     {
         name: "2Seller",
         tag: "Sistema privado · PWA",
         description: "App de pedidos para vendedores que funciona sin internet, con clientes, productos y reportes de ventas.",
+        image: "assets/img/2seller.webp",
+        logo: "logo-2seller",
         ficha: "2seller"
     },
     {
@@ -60,9 +63,9 @@ function createProjectElement(project) {
     projectDiv.className = 'projects-child';
     projectDiv.href = `proyectos.html#${project.ficha}`;
 
-    const imagen = project.image
-        ? `<div class="child-image vertical-image" style="background-image: url('${project.image}');"></div>`
-        : `<div class="child-image child-image--privado" aria-hidden="true"><span>${project.name}</span></div>`;
+    // Los proyectos con "logo" muestran su logo centrado sobre su color de marca
+    const clases = project.logo ? `child-image child-image--logo ${project.logo}` : 'child-image vertical-image';
+    const imagen = `<div class="${clases}" style="background-image: url('${project.image}');"></div>`;
 
     projectDiv.innerHTML = `
         <div class="child-info title-container">
