@@ -1,20 +1,22 @@
-// Espera a que el DOM esté completamente cargado
-document.addEventListener("DOMContentLoaded", () => {
-  const navbar = document.querySelector(".top");
+// Marca la barra de navegación cuando la página tiene scroll.
+// El estilo (vidrio más opaco) está en assets/style/nav-glass.css.
 
-  window.addEventListener("scroll", () => {
-    // Obtiene la cantidad de scroll vertical
-    const scrollY = window.scrollY;
+const UMBRAL_SCROLL = 20; // px de scroll antes de marcar la barra
 
-    // Calcula opacidad en base al scroll (máximo 0.95)
-    const maxOpacity = 1;
-    const opacity = Math.min(scrollY / 100, maxOpacity);
+function actualizarBarra(barra) {
+  barra.classList.toggle("is-scrolled", window.scrollY > UMBRAL_SCROLL);
+}
 
-    // Calcula color base y aplica opacidad
-    const baseColor = "110, 164, 191"; // RGB del steel-blue
-    navbar.style.backgroundColor = `rgba(${baseColor}, ${opacity})`;
+function iniciarNavScroll() {
+  const barra = document.querySelector(".top");
+  if (!barra) return;
 
-    // Opcional: transición suave
-    navbar.style.transition = "background-color 0.2s ease";
-  });
-});
+  actualizarBarra(barra);
+  window.addEventListener("scroll", () => actualizarBarra(barra), { passive: true });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", iniciarNavScroll);
+} else {
+  iniciarNavScroll();
+}
