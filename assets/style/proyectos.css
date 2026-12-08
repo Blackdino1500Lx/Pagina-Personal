@@ -1,0 +1,145 @@
+/* Estilos de proyectos.html. Se carga después de style.css */
+
+.casos {
+    max-width: 68rem;
+    margin: 2rem auto 3rem;
+    padding: 0 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+}
+
+/* ---------- Caso de estudio ---------- */
+.caso {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+    scroll-margin-top: 6rem;
+}
+
+.caso-imagen {
+    margin: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--light-cream);
+    box-shadow: 0 12px 40px rgba(51, 30, 54, 0.14);
+}
+.caso-imagen img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.5s ease;
+}
+.caso:hover .caso-imagen img { transform: scale(1.03); }
+
+/* Proyectos privados: panel con candado en lugar de captura */
+.caso-imagen--privado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: var(--mint-cream);
+    background:
+        radial-gradient(circle at 25% 20%, rgba(120, 213, 206, 0.45), transparent 55%),
+        radial-gradient(circle at 80% 85%, rgba(110, 164, 191, 0.5), transparent 50%),
+        linear-gradient(135deg, var(--indigo), var(--dark-plum));
+}
+.caso-candado {
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.12);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+.caso-candado svg { width: 2.2rem; height: 2.2rem; }
+.caso-privado-nombre {
+    font-family: "Raleway", sans-serif;
+    font-weight: 800;
+    font-size: 2.25rem;
+    letter-spacing: 0.02em;
+}
+
+/* ---------- Texto ---------- */
+.caso-texto { color: var(--jet); }
+.caso-tipo {
+    margin: 0 0 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--steel-blue);
+}
+.caso-texto h2 {
+    margin: 0 0 1rem;
+    font-family: "Raleway", sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--dark-plum);
+}
+.caso-texto h3 {
+    margin: 1.1rem 0 0.35rem;
+    font-family: "Raleway", sans-serif;
+    font-size: 1rem;
+    color: var(--indigo);
+}
+.caso-texto p,
+.caso-texto li { line-height: 1.7; }
+.caso-texto p { margin: 0; }
+.caso-texto ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+.caso-texto li::marker { color: var(--pale-aqua); }
+
+.caso-tecnologia {
+    margin-top: 1.1rem !important;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--steel-blue);
+}
+
+.caso-enlace,
+.caso-privado {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    font-family: "Raleway", sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+.caso-enlace {
+    background: linear-gradient(135deg, var(--indigo), var(--dark-plum));
+    color: var(--mint-cream);
+    transition: transform 0.2s ease;
+}
+.caso-enlace:hover { transform: translateY(-2px); }
+.caso-privado {
+    border: 1px solid var(--steel-blue);
+    color: var(--indigo);
+}
+
+/* ---------- Escritorio: imagen y texto lado a lado, alternando ---------- */
+@media (min-width: 900px) {
+    .caso {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 3rem;
+    }
+    .caso:nth-child(even) .caso-imagen { order: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .caso-imagen img,
+    .caso-enlace { transition: none; }
+}

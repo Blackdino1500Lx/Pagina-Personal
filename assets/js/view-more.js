@@ -1,6 +1,34 @@
 // /assets/js/view-more.js
 
+// Proyectos sin "image" son privados: muestran un panel con candado
+// y su "link" lleva al caso de estudio en proyectos.html.
 const projectData = [
+    {
+        name: "Imperium",
+        tag: "E-Commerce",
+        description: "Perfumería en línea: catálogo de más de 500 fragancias con filtros, quiz de recomendación y pedidos por WhatsApp.",
+        image: "assets/img/imperium.png",
+        link: "https://imperiumcr.com/"
+    },
+    {
+        name: "Secret Garden",
+        tag: "Sitio web + Reservas",
+        description: "Estética y Yoshimi Nails en un solo sitio: servicios, productos, carrito y agenda de citas en línea.",
+        image: "assets/img/secret-garden.png",
+        link: "https://sgestetica.beauty/"
+    },
+    {
+        name: "OZ — Organizador",
+        tag: "Sistema privado",
+        description: "Organizador con categorías compartidas, agenda, notas y archivos adjuntos. Cada usuario ve solo lo suyo.",
+        link: "proyectos.html#oz"
+    },
+    {
+        name: "2Seller",
+        tag: "Sistema privado · PWA",
+        description: "App de pedidos para vendedores que funciona sin internet, con clientes, productos y reportes de ventas.",
+        link: "proyectos.html#2seller"
+    },
     {
         name: "KerryCare CR",
         tag: "App Web",
@@ -46,17 +74,24 @@ function createProjectElement(project) {
     const projectDiv = document.createElement('a');
     projectDiv.className = 'projects-child';
     projectDiv.href = project.link;
-    projectDiv.target = '_blank';
-    
+    if (project.link.startsWith('http')) {
+        projectDiv.target = '_blank';
+        projectDiv.rel = 'noopener';
+    }
+
+    const imagen = project.image
+        ? `<div class="child-image vertical-image" style="background-image: url('${project.image}');"></div>`
+        : `<div class="child-image child-image--privado" aria-hidden="true"><span>${project.name}</span></div>`;
+
     projectDiv.innerHTML = `
         <div class="child-info title-container">
             ${project.tag ? `<span class="project-tag">${project.tag}</span>` : ''}
-            <h4 class="quicksand-font">${project.name}</h4> 
+            <h4 class="quicksand-font">${project.name}</h4>
         </div>
-        <div class="child-image vertical-image" style="background-image: url('${project.image}');"></div>
+        ${imagen}
         <div class="child-info description-container">
             <p class="quicksand-font">${project.description}</p>
-            <span class="project-cta">Ver proyecto →</span>
+            <span class="project-cta">${project.image ? 'Ver proyecto →' : 'Ver cómo funciona →'}</span>
         </div>
     `;
 

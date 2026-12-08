@@ -169,3 +169,30 @@ h1.hero-titulo {
     .hero-titulo span, .hero-texto, .hero-botones, .boton-lleno, .divisor { animation: none; }
     .hero-trazo path { animation: none; stroke-dashoffset: 0; }
 }
+
+/* ---------- Proyectos: enlace a la página completa y tarjetas privadas ---------- */
+.ver-todos {
+    display: block;
+    width: fit-content;
+    margin: 1.25rem auto 0;
+    padding: 0.6rem 1rem;
+    color: var(--indigo);
+    font-family: Raleway, sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--pale-aqua);
+}
+.ver-todos:hover { color: var(--dark-plum); }
+.child-image--privado {
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 25% 20%, rgba(120, 213, 206, 0.45), transparent 55%),
+        linear-gradient(135deg, var(--indigo), var(--dark-plum));
+}
+.child-image--privado span {
+    color: var(--mint-cream);
+    font-family: Raleway, sans-serif;
+    font-weight: 800;
+    font-size: 1.75rem;
+}
