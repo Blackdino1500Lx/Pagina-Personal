@@ -1,24 +1,92 @@
 /* Estilos de proyectos.html. Se carga después de style.css */
 
-.casos {
+/* ---------- Nav de proyectos (píldoras de vidrio, fija al bajar) ---------- */
+.proyectos-nav {
+    /* style.css oculta todo <nav> en celular (menú hamburguesa); esta barra siempre se ve */
+    display: block;
+    position: sticky;
+    top: 5.5rem;
+    z-index: 5;
+    max-width: 68rem;
+    margin: 1.5rem auto 0;
+    padding: 0 1.25rem;
+}
+.proyectos-nav-lista {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: rgba(245, 255, 250, 0.5);
+    -webkit-backdrop-filter: blur(20px) saturate(190%);
+    backdrop-filter: blur(20px) saturate(190%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 8px 28px rgba(51, 30, 54, 0.1);
+}
+.proyectos-nav-lista::-webkit-scrollbar { display: none; }
+
+.proyecto-pill {
+    flex: 0 0 auto;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    color: var(--jet);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+.proyecto-pill:hover,
+.proyecto-pill:focus-visible { background: rgba(255, 255, 255, 0.7); color: var(--indigo); }
+.proyecto-pill[aria-current="true"] {
+    background: linear-gradient(135deg, var(--indigo), var(--dark-plum));
+    color: var(--mint-cream);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .proyectos-nav-lista { background: rgba(245, 255, 250, 0.95); }
+}
+
+/* ---------- Fichas ---------- */
+.fichas {
     max-width: 68rem;
     margin: 2rem auto 3rem;
     padding: 0 1.25rem;
     display: flex;
     flex-direction: column;
-    gap: 3.5rem;
+    gap: 4rem;
+}
+/* Con JS se ve una ficha a la vez; sin JS se ven todas */
+.fichas.una-a-la-vez .ficha:not(.is-activa) { display: none; }
+.fichas.una-a-la-vez .ficha.is-activa { animation: ficha-entrar 0.35s ease-out; }
+@keyframes ficha-entrar {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
 }
 
-/* ---------- Caso de estudio ---------- */
-.caso {
+.ficha {
+    scroll-margin-top: 10rem;
+    color: var(--jet);
+}
+.ficha h3 {
+    margin: 0 0 0.6rem;
+    font-family: "Raleway", sans-serif;
+    font-size: 1.05rem;
+    color: var(--indigo);
+}
+.ficha p,
+.ficha li { line-height: 1.7; }
+.ficha p { margin: 0; }
+
+/* Cabecera: imagen + presentación */
+.ficha-cabecera {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
     align-items: center;
-    scroll-margin-top: 6rem;
 }
-
-.caso-imagen {
+.ficha-imagen {
     margin: 0;
     border-radius: 24px;
     overflow: hidden;
@@ -26,19 +94,17 @@
     background: var(--light-cream);
     box-shadow: 0 12px 40px rgba(51, 30, 54, 0.14);
 }
-.caso-imagen img {
+.ficha-imagen img {
     display: block;
     width: 100%;
     max-width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: top center;
-    transition: transform 0.5s ease;
 }
-.caso:hover .caso-imagen img { transform: scale(1.03); }
 
 /* Proyectos privados: panel con candado en lugar de captura */
-.caso-imagen--privado {
+.ficha-imagen--privado {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -58,60 +124,42 @@
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.35);
     background: rgba(255, 255, 255, 0.12);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
 }
 .caso-candado svg { width: 2.2rem; height: 2.2rem; }
 .caso-privado-nombre {
     font-family: "Raleway", sans-serif;
     font-weight: 800;
     font-size: 2.25rem;
-    letter-spacing: 0.02em;
 }
 
-/* ---------- Texto ---------- */
-.caso-texto { color: var(--jet); }
 .caso-tipo {
-    margin: 0 0 0.4rem;
+    margin: 0 0 0.4rem !important;
     font-size: 0.85rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--steel-blue);
 }
-.caso-texto h2 {
-    margin: 0 0 1rem;
+.ficha-intro h2 {
+    margin: 0 0 0.75rem;
     font-family: "Raleway", sans-serif;
     font-weight: 800;
-    font-size: 2rem;
+    font-size: 2.2rem;
+    line-height: 1.15;
     color: var(--dark-plum);
 }
-.caso-texto h3 {
-    margin: 1.1rem 0 0.35rem;
-    font-family: "Raleway", sans-serif;
-    font-size: 1rem;
-    color: var(--indigo);
-}
-.caso-texto p,
-.caso-texto li { line-height: 1.7; }
-.caso-texto p { margin: 0; }
-.caso-texto ul {
-    margin: 0;
-    padding-left: 1.2rem;
-}
-.caso-texto li::marker { color: var(--pale-aqua); }
+.ficha-resumen { font-size: 1.08rem; }
 
-.caso-tecnologia {
-    margin-top: 1.1rem !important;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--steel-blue);
+.ficha-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
 }
-
 .caso-enlace,
 .caso-privado {
     display: inline-block;
-    margin-top: 1.25rem;
     padding: 0.7rem 1.4rem;
     border-radius: 999px;
     font-family: "Raleway", sans-serif;
@@ -130,16 +178,83 @@
     color: var(--indigo);
 }
 
-/* ---------- Escritorio: imagen y texto lado a lado, alternando ---------- */
+/* Reto y solución */
+.ficha-historia {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-top: 2rem;
+}
+.ficha-bloque {
+    padding: 1.5rem;
+    border-radius: 20px;
+    background: var(--light-cream);
+}
+
+/* Funciones */
+.ficha-funciones {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+.ficha-columna {
+    padding: 1.5rem;
+    border-radius: 20px;
+    border: 1px solid rgba(110, 164, 191, 0.35);
+}
+.ficha-columna ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+.ficha-columna li + li { margin-top: 0.35rem; }
+.ficha-columna li::marker { color: var(--pale-aqua); }
+
+/* Tecnología */
+.ficha-funciones + .ficha-bloque { margin-top: 1.25rem; background: none; padding: 0.5rem 0 0; }
+.ficha-tecnologia {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.ficha-tecnologia li {
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(120, 213, 206, 0.25);
+    color: var(--dark-plum);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.ficha-cotizar {
+    display: inline-block;
+    margin-top: 1.75rem;
+    color: var(--indigo);
+    font-family: "Raleway", sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--pale-aqua);
+    padding-bottom: 0.15rem;
+}
+.ficha-cotizar:hover { color: var(--dark-plum); }
+
+/* ---------- Escritorio ---------- */
 @media (min-width: 900px) {
-    .caso {
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-        gap: 3rem;
-    }
-    .caso:nth-child(even) .caso-imagen { order: 2; }
+    .ficha-cabecera { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3rem; }
+    .ficha-historia,
+    .ficha-funciones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ficha-funciones--una { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 767px) {
+    .proyectos-nav { top: 5.25rem; padding: 0 0.75rem; }
+    .ficha-intro h2 { font-size: 1.8rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .caso-imagen img,
+    .fichas.una-a-la-vez .ficha.is-activa { animation: none; }
     .caso-enlace { transition: none; }
 }

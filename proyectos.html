@@ -62,7 +62,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <meta name="theme-color" content="#331E36">
     <link rel="stylesheet" href="assets/style/style.css?v=3">
-    <link rel="stylesheet" href="assets/style/proyectos.css?v=3">
+    <link rel="stylesheet" href="assets/style/proyectos.css?v=4">
     <link rel="stylesheet" href="assets/style/nav-glass.css?v=3">
 </head>
 <body>
@@ -91,195 +91,459 @@
 <main>
     <section class="page-hero">
         <h1>Proyectos</h1>
-        <p>Cada proyecto empezó con un problema concreto de un negocio. Aquí te cuento cuál era, cómo lo resolví y qué hace hoy el sistema. Algunos son privados porque los usan solo el dueño y su equipo; de esos te explico qué hacen por dentro.</p>
+        <p>Cada proyecto empezó con un problema concreto de un negocio. Elige uno para ver cuál era, cómo lo resolví y todo lo que hace hoy. Algunos son privados porque solo los usan el dueño y su equipo; de esos también te explico qué hacen por dentro.</p>
     </section>
 
-    <div class="casos">
+    <nav class="proyectos-nav" aria-label="Proyectos">
+        <div class="proyectos-nav-lista">
+            <a class="proyecto-pill" href="#imperium" aria-current="true">Imperium</a>
+            <a class="proyecto-pill" href="#secret-garden">Secret Garden</a>
+            <a class="proyecto-pill" href="#teachnest">TeachNest</a>
+            <a class="proyecto-pill" href="#oz">OZ</a>
+            <a class="proyecto-pill" href="#2seller">2Seller</a>
+            <a class="proyecto-pill" href="#kerrycare">KerryCare</a>
+            <a class="proyecto-pill" href="#moongrow">MoonGrow</a>
+            <a class="proyecto-pill" href="#gestion-cultural">Gestión Cultural</a>
+            <a class="proyecto-pill" href="#andreas-body-skin">Andrea&#x27;s</a>
+        </div>
+    </nav>
 
-        <article class="caso" id="imperium">
-            <figure class="caso-imagen">
+    <div class="fichas">
+
+        <article class="ficha" id="imperium" aria-labelledby="imperium-titulo">
+            <header class="ficha-cabecera">
+            <figure class="ficha-imagen">
                 <img src="assets/img/imperium.webp" width="1600" height="900" loading="lazy" alt="Página principal de Imperium con el catálogo de perfumes y sus filtros">
             </figure>
-            <div class="caso-texto">
-                <p class="caso-tipo">E-Commerce · Perfumería</p>
-                <h2>Imperium</h2>
-                <h3>El problema</h3>
-                <p>Una perfumería con cientos de fragancias necesitaba mostrar su catálogo completo y recibir pedidos ordenados, sin depender de enviar fotos y precios uno por uno por WhatsApp.</p>
-                <h3>La solución</h3>
-                <ul>
-                    <li>Catálogo de más de 500 perfumes con búsqueda por nombre, marca o nota olfativa.</li>
-                    <li>Filtros por género, colección, marca, disponibilidad y precio.</li>
-                    <li>Un quiz que recomienda perfumes según los gustos del cliente.</li>
-                    <li>Carrito que arma el pedido y lo envía listo por WhatsApp.</li>
-                    <li>Panel de administración para el catálogo, banners y promociones.</li>
-                </ul>
-                <p class="caso-tecnologia">HTML · CSS · JavaScript · Supabase · Netlify</p>
-                <a class="caso-enlace" href="https://imperiumcr.com/" target="_blank" rel="noopener">Ver sitio →</a>
+                <div class="ficha-intro">
+                    <p class="caso-tipo">E-Commerce · Perfumería</p>
+                    <h2 id="imperium-titulo">Imperium</h2>
+                    <p class="ficha-resumen">Tienda en línea de una perfumería costarricense con más de 500 fragancias. El cliente explora el catálogo, descubre qué perfume va con su estilo y hace el pedido sin salir del sitio.</p>
+                    <div class="ficha-acciones"><a class="caso-enlace" href="https://imperiumcr.com/" target="_blank" rel="noopener">Ver sitio →</a></div>
+                </div>
+            </header>
+            <div class="ficha-historia">
+                <div class="ficha-bloque">
+                    <h3>El reto</h3>
+                    <p>Con cientos de perfumes, responder por WhatsApp uno por uno con fotos, precios y disponibilidad tomaba horas, y los pedidos llegaban incompletos o desordenados.</p>
+                </div>
+                <div class="ficha-bloque">
+                    <h3>Cómo lo resolví</h3>
+                    <p>Un catálogo administrable conectado a una base de datos. Cada perfume guarda sus notas de salida, corazón y fondo; el sitio analiza esas notas para describir su perfil olfativo y recomendarlo a quien busca algo parecido. El pedido se guarda en el sistema, llega ordenado por WhatsApp y el cliente recibe un enlace para seguir su estado.</p>
+                </div>
             </div>
+            <div class="ficha-funciones">
+                <div class="ficha-columna">
+                    <h3>Para los clientes</h3>
+                    <ul>
+                        <li>Búsqueda por nombre, marca o nota olfativa.</li>
+                        <li>Filtros por género, colección, marca, disponibilidad y precio.</li>
+                        <li>Ficha de cada perfume con su perfil olfativo y sus notas.</li>
+                        <li>Cuestionario olfativo de 8 pasos que ordena el catálogo según tus gustos.</li>
+                        <li>Carrito con presentaciones y tamaños, guardado en el navegador.</li>
+                        <li>Pedido con datos de entrega que se envía listo por WhatsApp.</li>
+                        <li>Seguimiento del pedido: pedido, comprado, enviando y entregado.</li>
+                    </ul>
+                </div>
+                <div class="ficha-columna">
+                    <h3>Para el administrador</h3>
+                    <ul>
+                        <li>Productos con precios, ofertas, disponibilidad y notas olfativas.</li>
+                        <li>Colecciones para agrupar el catálogo.</li>
+                        <li>Banners de promociones en un carrusel.</li>
+                        <li>Pedidos con cambio de estado, que el cliente ve en su seguimiento.</li>
+                        <li>Ajustes generales del sitio.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="ficha-bloque">
+                <h3>Tecnología</h3>
+                <ul class="ficha-tecnologia"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li><li>Netlify</li></ul>
+            </div>
+            <a class="ficha-cotizar" href="form.html">Cotizar un proyecto similar →</a>
         </article>
 
-        <article class="caso" id="secret-garden">
-            <figure class="caso-imagen">
+        <article class="ficha" id="secret-garden" aria-labelledby="secret-garden-titulo">
+            <header class="ficha-cabecera">
+            <figure class="ficha-imagen">
                 <img src="assets/img/secret-garden.webp" width="1600" height="900" loading="lazy" alt="Portada del sitio de Estética Secret Garden">
             </figure>
-            <div class="caso-texto">
-                <p class="caso-tipo">Sitio web con reservas · Estética</p>
-                <h2>Secret Garden</h2>
-                <h3>El problema</h3>
-                <p>Dos negocios que comparten espacio, Secret Garden (estética) y Yoshimi Nails (manicura y pedicura), coordinaban las citas a mano por mensajes y no tenían dónde mostrar sus servicios y productos.</p>
-                <h3>La solución</h3>
-                <ul>
-                    <li>Un solo sitio con las dos marcas, cada una con su sección de servicios y productos.</li>
-                    <li>Agenda de citas en línea.</li>
-                    <li>Carrito para pedir productos.</li>
-                    <li>Descuento automático para quien agenda por primera vez.</li>
-                    <li>Panel de administración para servicios, productos y banners.</li>
-                </ul>
-                <p class="caso-tecnologia">HTML · CSS · JavaScript · Supabase</p>
-                <a class="caso-enlace" href="https://sgestetica.beauty/" target="_blank" rel="noopener">Ver sitio →</a>
+                <div class="ficha-intro">
+                    <p class="caso-tipo">Sitio web con reservas y tienda · Estética</p>
+                    <h2 id="secret-garden-titulo">Secret Garden</h2>
+                    <p class="ficha-resumen">Sitio de Estética Secret Garden y Yoshimi Nails, dos negocios que comparten espacio en Alajuelita. Muestra sus servicios y productos, recibe citas y pedidos.</p>
+                    <div class="ficha-acciones"><a class="caso-enlace" href="https://sgestetica.beauty/" target="_blank" rel="noopener">Ver sitio →</a></div>
+                </div>
+            </header>
+            <div class="ficha-historia">
+                <div class="ficha-bloque">
+                    <h3>El reto</h3>
+                    <p>Las citas se coordinaban por mensajes, con varias idas y vueltas para encontrar un espacio libre, y no había un lugar donde ver precios y productos de las dos marcas.</p>
+                </div>
+                <div class="ficha-bloque">
+                    <h3>Cómo lo resolví</h3>
+                    <p>Un solo sitio con las dos marcas y una agenda conectada a los horarios reales del negocio: solo se ofrecen los espacios que están libres. Los productos se piden en línea y se pagan por SINPE Móvil.</p>
+                </div>
             </div>
+            <div class="ficha-funciones">
+                <div class="ficha-columna">
+                    <h3>Para los clientes</h3>
+                    <ul>
+                        <li>Secciones separadas para Secret Garden y Yoshimi Nails.</li>
+                        <li>Servicios faciales, corporales, epilación, masajes, manicura y pedicura, con duración y precio.</li>
+                        <li>Agenda de citas: eliges servicio, día y hora disponible.</li>
+                        <li>Descuento para quien agenda por primera vez.</li>
+                        <li>Productos por categoría con carrito y pago por SINPE Móvil.</li>
+                        <li>Contacto por WhatsApp, correo, Instagram y ubicación.</li>
+                    </ul>
+                </div>
+                <div class="ficha-columna">
+                    <h3>Para el administrador</h3>
+                    <ul>
+                        <li>Citas y pedidos recibidos.</li>
+                        <li>Servicios, productos y categorías.</li>
+                        <li>Horarios de atención, que definen qué espacios ve el cliente.</li>
+                        <li>Banners de promociones.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="ficha-bloque">
+                <h3>Tecnología</h3>
+                <ul class="ficha-tecnologia"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li></ul>
+            </div>
+            <a class="ficha-cotizar" href="form.html">Cotizar un proyecto similar →</a>
         </article>
 
-        <article class="caso" id="teachnest">
-            <figure class="caso-imagen">
+        <article class="ficha" id="teachnest" aria-labelledby="teachnest-titulo">
+            <header class="ficha-cabecera">
+            <figure class="ficha-imagen">
                 <img src="assets/img/teachnest.webp" width="1600" height="824" loading="lazy" alt="Página principal de la plataforma educativa TeachNest">
             </figure>
-            <div class="caso-texto">
-                <p class="caso-tipo">Plataforma educativa</p>
-                <h2>TeachNest</h2>
-                <h3>El problema</h3>
-                <p>Los docentes independientes manejan alumnos, material y prácticas en herramientas separadas: documentos, chats y hojas de cálculo.</p>
-                <h3>La solución</h3>
-                <ul>
-                    <li>Un portal para el docente y otro para el estudiante.</li>
-                    <li>Lecciones y una biblioteca de material privado.</li>
-                    <li>Creación de prácticas para los alumnos.</li>
-                    <li>Un sandbox de matemáticas para practicar dentro de la plataforma.</li>
-                </ul>
-                <p class="caso-tecnologia">React · TypeScript · Vite · Supabase</p>
-                <a class="caso-enlace" href="https://teachnestcr.com" target="_blank" rel="noopener">Ver sitio →</a>
+                <div class="ficha-intro">
+                    <p class="caso-tipo">Plataforma educativa</p>
+                    <h2 id="teachnest-titulo">TeachNest</h2>
+                    <p class="ficha-resumen">Plataforma para una tutora de clases particulares de matemáticas, español y ciencias, para jóvenes y adultos. Reúne alumnos, material y prácticas en un solo lugar.</p>
+                    <div class="ficha-acciones"><a class="caso-enlace" href="https://teachnestcr.com" target="_blank" rel="noopener">Ver sitio →</a></div>
+                </div>
+            </header>
+            <div class="ficha-historia">
+                <div class="ficha-bloque">
+                    <h3>El reto</h3>
+                    <p>El material vivía en carpetas, las prácticas se mandaban en PDF por chat y las correcciones no quedaban registradas, así que era difícil ver el avance de cada alumno.</p>
+                </div>
+                <div class="ficha-bloque">
+                    <h3>Cómo lo resolví</h3>
+                    <p>Un portal para la docente y otro para los estudiantes. El alumno entra con un PIN sencillo, sin crear cuenta, y ve solo lo que le asignaron. El material se guarda en un almacenamiento privado.</p>
+                </div>
             </div>
+            <div class="ficha-funciones">
+                <div class="ficha-columna">
+                    <h3>Para la docente</h3>
+                    <ul>
+                        <li>Gestión de alumnos.</li>
+                        <li>Biblioteca de material privado.</li>
+                        <li>Lecciones organizadas.</li>
+                        <li>Creación de prácticas, también a partir de un PDF.</li>
+                        <li>Revisiones con retroalimentación para cada alumno.</li>
+                    </ul>
+                </div>
+                <div class="ficha-columna">
+                    <h3>Para los estudiantes</h3>
+                    <ul>
+                        <li>Acceso con PIN desde cualquier dispositivo.</li>
+                        <li>Lecciones y prácticas asignadas.</li>
+                        <li>Prácticas interactivas en línea.</li>
+                        <li>Sandbox de matemáticas para practicar.</li>
+                        <li>Retroalimentación directa de la tutora.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="ficha-bloque">
+                <h3>Tecnología</h3>
+                <ul class="ficha-tecnologia"><li>React</li><li>TypeScript</li><li>Vite</li><li>Supabase</li></ul>
+            </div>
+            <a class="ficha-cotizar" href="form.html">Cotizar un proyecto similar →</a>
         </article>
 
-        <article class="caso" id="oz">
-            <div class="caso-imagen caso-imagen--privado" aria-hidden="true">
-                <span class="caso-candado">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-                </span>
+        <article class="ficha" id="oz" aria-labelledby="oz-titulo">
+            <header class="ficha-cabecera">
+            <div class="ficha-imagen ficha-imagen--privado" aria-hidden="true">
+                <span class="caso-candado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
                 <span class="caso-privado-nombre">OZ</span>
             </div>
-            <div class="caso-texto">
-                <p class="caso-tipo">Aplicación web · Organizador</p>
-                <h2>OZ — Organizador</h2>
-                <h3>El problema</h3>
-                <p>Pendientes, notas y archivos repartidos entre chats, correos y aplicaciones distintas, sin un lugar único para ordenarlos ni compartirlos.</p>
-                <h3>La solución</h3>
-                <ul>
-                    <li>Categorías propias que se pueden compartir con otras personas.</li>
-                    <li>Elementos con fechas y una vista de agenda.</li>
-                    <li>Notas con archivos adjuntos en cada elemento.</li>
-                    <li>Búsqueda en todo el contenido.</li>
-                    <li>Cada usuario ve solo lo suyo: la seguridad se aplica en la misma base de datos.</li>
-                </ul>
-                <p class="caso-tecnologia">React · TypeScript · Tailwind · Supabase</p>
-                <span class="caso-privado">Sistema privado</span>
+                <div class="ficha-intro">
+                    <p class="caso-tipo">Aplicación web · Organizador</p>
+                    <h2 id="oz-titulo">OZ — Organizador</h2>
+                    <p class="ficha-resumen">Organizador personal y compartido para tareas, eventos y notas, ordenados por categorías.</p>
+                    <div class="ficha-acciones"><span class="caso-privado">Sistema privado</span></div>
+                </div>
+            </header>
+            <div class="ficha-historia">
+                <div class="ficha-bloque">
+                    <h3>El reto</h3>
+                    <p>Pendientes, fechas y archivos repartidos entre chats, correos y aplicaciones distintas, sin un lugar único para ordenarlos ni compartirlos con otras personas.</p>
+                </div>
+                <div class="ficha-bloque">
+                    <h3>Cómo lo resolví</h3>
+                    <p>Cada elemento pertenece a una categoría con su color e ícono, y puede ser una tarea o un evento con fecha. Las categorías se comparten por correo, y la seguridad se aplica en la misma base de datos: cada usuario ve solo lo suyo y lo que le compartieron.</p>
+                </div>
             </div>
+            <div class="ficha-funciones">
+                <div class="ficha-columna">
+                    <h3>Organización</h3>
+                    <ul>
+                        <li>Categorías con color, ícono y orden propio.</li>
+                        <li>Tareas con estado pendiente o completado.</li>
+                        <li>Eventos con fecha de inicio y fin, o de día completo.</li>
+                        <li>Vista de agenda.</li>
+                        <li>Notas con archivos adjuntos en cada elemento.</li>
+                        <li>Búsqueda en todo el contenido.</li>
+                    </ul>
+                </div>
+                <div class="ficha-columna">
+                    <h3>Colaboración y seguridad</h3>
+                    <ul>
+                        <li>Inicio de sesión con correo.</li>
+                        <li>Categorías compartidas con otras personas por correo.</li>
+                        <li>Seguridad por usuario directamente en la base de datos.</li>
+                        <li>Los elementos eliminados se archivan en lugar de borrarse de inmediato.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="ficha-bloque">
+                <h3>Tecnología</h3>
+                <ul class="ficha-tecnologia"><li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind</li><li>Supabase</li></ul>
+            </div>
+            <a class="ficha-cotizar" href="form.html">Cotizar un proyecto similar →</a>
         </article>
 
-        <article class="caso" id="2seller">
-            <div class="caso-imagen caso-imagen--privado" aria-hidden="true">
-                <span class="caso-candado">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-                </span>
+        <article class="ficha" id="2seller" aria-labelledby="2seller-titulo">
+            <header class="ficha-cabecera">
+            <div class="ficha-imagen ficha-imagen--privado" aria-hidden="true">
+                <span class="caso-candado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
                 <span class="caso-privado-nombre">2Seller</span>
             </div>
-            <div class="caso-texto">
-                <p class="caso-tipo">App instalable (PWA) · Ventas</p>
-                <h2>2Seller</h2>
-                <h3>El problema</h3>
-                <p>Los vendedores tomaban pedidos en papel o por mensajes, muchas veces sin señal, y el dueño no tenía una vista clara de cuánto se vendía ni quién vendía.</p>
-                <h3>La solución</h3>
-                <ul>
-                    <li>Se instala en el celular como una app y funciona sin internet; los pedidos se sincronizan al volver la señal.</li>
-                    <li>Clientes, productos y pedidos con su confirmación.</li>
-                    <li>Panel con ventas por rango de fechas, productos más vendidos y mejores vendedores.</li>
-                    <li>Roles separados para administrador y vendedores.</li>
-                </ul>
-                <p class="caso-tecnologia">React · Vite · Tailwind · Supabase · PWA</p>
-                <a class="caso-enlace" href="https://2-seller.netlify.app" target="_blank" rel="noopener">Ver app →</a>
-                <span class="caso-privado">Requiere cuenta</span>
+                <div class="ficha-intro">
+                    <p class="caso-tipo">App instalable (PWA) · Ventas</p>
+                    <h2 id="2seller-titulo">2Seller</h2>
+                    <p class="ficha-resumen">App de pedidos para equipos de vendedores en ruta. Se instala en el celular como una app y funciona aunque no haya señal.</p>
+                    <div class="ficha-acciones"><a class="caso-enlace" href="https://2-seller.netlify.app" target="_blank" rel="noopener">Ver app →</a><span class="caso-privado">Requiere cuenta</span></div>
+                </div>
+            </header>
+            <div class="ficha-historia">
+                <div class="ficha-bloque">
+                    <h3>El reto</h3>
+                    <p>Los vendedores tomaban pedidos en papel o por mensajes, muchas veces sin internet, y el dueño no tenía una vista clara de cuánto se vendía ni quién vendía.</p>
+                </div>
+                <div class="ficha-bloque">
+                    <h3>Cómo lo resolví</h3>
+                    <p>Los datos se guardan primero en el celular y se sincronizan solos cuando vuelve la señal. Cada pedido lleva su folio y se genera en PDF, y el administrador ve las ventas de todo el equipo en un panel.</p>
+                </div>
             </div>
+            <div class="ficha-funciones">
+                <div class="ficha-columna">
+                    <h3>Para los vendedores</h3>
+                    <ul>
+                        <li>Se instala en el celular desde el navegador.</li>
+                        <li>Funciona sin internet, con indicador de sincronización.</li>
+                        <li>Clientes con su historial de pedidos.</li>
+                        <li>Pedidos con productos, descuentos e impuestos.</li>
+                        <li>Borradores para terminar un pedido después.</li>
+                        <li>Confirmación del pedido con folio y PDF.</li>
+                    </ul>
+                </div>
+                <div class="ficha-columna">
+                    <h3>Para el administrador</h3>
+                    <ul>
+                        <li>Panel de ventas por rango de fechas, con gráfico.</li>
+                        <li>Productos más vendidos y mejores vendedores.</li>
+                        <li>Reportes en PDF.</li>
+                        <li>Gestión de productos y clientes.</li>
+                        <li>Datos de la empresa que aparecen en los pedidos.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="ficha-bloque">
+                <h3>Tecnología</h3>
+                <ul class="ficha-tecnologia"><li>React</li><li>Vite</li><li>Tailwind</li><li>Supabase</li><li>PWA</li></ul>
+            </div>
+            <a class="ficha-cotizar" href="form.html">Cotizar un proyecto similar →</a>
         </article>
 
-        <article class="caso" id="kerrycare">
-            <figure class="caso-imagen">
+        <article class="ficha" id="kerrycare" aria-labelledby="kerrycare-titulo">
+            <header class="ficha-cabecera">
+            <figure class="ficha-imagen">
                 <img src="assets/img/kerrycarecr.webp" width="1529" height="838" loading="lazy" alt="Sitio web de Kerry Care Beauty Studio">
             </figure>
-            <div class="caso-texto">
-                <p class="caso-tipo">Aplicación web · Belleza</p>
-                <h2>KerryCare CR</h2>
-                <h3>El problema</h3>
-                <p>Un estudio de belleza que agendaba todas sus citas por mensajes y necesitaba mostrar sus servicios a clientes de toda el área metropolitana.</p>
-                <h3>La solución</h3>
-                <ul>
-                    <li>Sitio con todos los servicios: micropigmentación, pestañas, cejas, faciales y piercings.</li>
-                    <li>Reserva de citas en línea.</li>
-                    <li>Panel de administración para citas, productos y servicios.</li>
-                </ul>
-                <a class="caso-enlace" href="https://kerrycarecr.com/" target="_blank" rel="noopener">Ver sitio →</a>
+                <div class="ficha-intro">
+                    <p class="caso-tipo">Sitio web con reservas · Belleza</p>
+                    <h2 id="kerrycare-titulo">KerryCare CR</h2>
+                    <p class="ficha-resumen">Sitio de Kerry Care Beauty Studio, en Alajuelita: micropigmentación, pestañas, cejas, faciales y piercings, con reservas en línea.</p>
+                    <div class="ficha-acciones"><a class="caso-enlace" href="https://kerrycarecr.com/" target="_blank" rel="noopener">Ver sitio →</a></div>
+                </div>
+            </header>
+            <div class="ficha-historia">
+                <div class="ficha-bloque">
+                    <h3>El reto</h3>
+                    <p>Todas las citas se agendaban por mensajes, y clientes de toda el área metropolitana preguntaban una y otra vez por los mismos servicios y precios.</p>
+                </div>
+                <div class="ficha-bloque">
+                    <h3>Cómo lo resolví</h3>
+                    <p>Un catálogo con más de 18 servicios explicados y una agenda en línea que consulta los horarios reales. La disponibilidad se valida en el servidor, así dos personas no pueden reservar el mismo espacio.</p>
+                </div>
             </div>
+            <div class="ficha-funciones">
+                <div class="ficha-columna">
+                    <h3>Para los clientes</h3>
+                    <ul>
+                        <li>Servicios de pestañas, cejas, micropigmentación, depilación, faciales y perforaciones.</li>
+                        <li>Calendario con los días y horas disponibles.</li>
+                        <li>Reserva de la cita en línea.</li>
+                        <li>Galería de trabajos realizados.</li>
+                        <li>Contacto por WhatsApp e Instagram.</li>
+                    </ul>
+                </div>
+                <div class="ficha-columna">
+                    <h3>Para el administrador</h3>
+                    <ul>
+                        <li>Citas filtradas por hoy, semana o todas.</li>
+                        <li>Cancelación de citas.</li>
+                        <li>Horarios de atención.</li>
+                        <li>Bloqueo de días por vacaciones o feriados.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="ficha-bloque">
+                <h3>Tecnología</h3>
+                <ul class="ficha-tecnologia"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Netlify Functions</li><li>Supabase</li></ul>
+            </div>
+            <a class="ficha-cotizar" href="form.html">Cotizar un proyecto similar →</a>
         </article>
 
-        <article class="caso" id="moongrow">
-            <figure class="caso-imagen">
+        <article class="ficha" id="moongrow" aria-labelledby="moongrow-titulo">
+            <header class="ficha-cabecera">
+            <figure class="ficha-imagen">
                 <img src="assets/img/moongrow.webp" width="1600" height="824" loading="lazy" alt="Calendario lunar interactivo de MoonGrow">
             </figure>
-            <div class="caso-texto">
-                <p class="caso-tipo">Aplicación web · Jardinería</p>
-                <h2>MoonGrow</h2>
-                <h3>El problema</h3>
-                <p>Quien cuida plantas siguiendo las fases de la luna tiene que consultar calendarios por aparte y adivinar cuándo regar.</p>
-                <h3>La solución</h3>
-                <ul>
-                    <li>Calendario lunar interactivo.</li>
-                    <li>Recomendaciones de riego según la fase de la luna.</li>
-                </ul>
-                <a class="caso-enlace" href="https://moongrow.edevcr.com/" target="_blank" rel="noopener">Ver sitio →</a>
+                <div class="ficha-intro">
+                    <p class="caso-tipo">Aplicación web · Jardinería</p>
+                    <h2 id="moongrow-titulo">MoonGrow</h2>
+                    <p class="ficha-resumen">Calendario lunar para quienes cuidan sus plantas siguiendo las fases de la luna.</p>
+                    <div class="ficha-acciones"><a class="caso-enlace" href="https://moongrow.edevcr.com/" target="_blank" rel="noopener">Ver sitio →</a></div>
+                </div>
+            </header>
+            <div class="ficha-historia">
+                <div class="ficha-bloque">
+                    <h3>El reto</h3>
+                    <p>Quien riega y siembra según la luna tiene que consultar calendarios por aparte y adivinar qué conviene hacer cada día.</p>
+                </div>
+                <div class="ficha-bloque">
+                    <h3>Cómo lo resolví</h3>
+                    <p>Un calendario interactivo que muestra la fase de la luna de cada día y, a partir de ella, recomienda cuándo regar.</p>
+                </div>
             </div>
+            <div class="ficha-funciones ficha-funciones--una">
+                <div class="ficha-columna">
+                    <h3>Para el usuario</h3>
+                    <ul>
+                        <li>Calendario lunar interactivo por mes.</li>
+                        <li>Fase de la luna de cada día.</li>
+                        <li>Recomendaciones de riego según la fase.</li>
+                    </ul>
+                </div>
+            </div>
+            <a class="ficha-cotizar" href="form.html">Cotizar un proyecto similar →</a>
         </article>
 
-        <article class="caso" id="gestion-cultural">
-            <figure class="caso-imagen">
-                <img src="assets/img/GestAlajuelitaMuni.webp" width="1600" height="824" loading="lazy" alt="Aplicación de Gestión Cultural de Alajuelita">
+        <article class="ficha" id="gestion-cultural" aria-labelledby="gestion-cultural-titulo">
+            <header class="ficha-cabecera">
+            <figure class="ficha-imagen">
+                <img src="assets/img/GestAlajuelitaMuni.webp" width="1600" height="824" loading="lazy" alt="Portal de Gestión Cultural de Alajuelita">
             </figure>
-            <div class="caso-texto">
-                <p class="caso-tipo">Aplicación web · Gestión</p>
-                <h2>Gestión Cultural Alajuelita</h2>
-                <h3>El problema</h3>
-                <p>La gestión de recursos culturales y trámites administrativos se llevaba de forma dispersa.</p>
-                <h3>La solución</h3>
-                <ul>
-                    <li>Aplicación para registrar y administrar los recursos culturales y administrativos en un solo lugar.</li>
-                </ul>
-                <a class="caso-enlace" href="https://gestioncultural-alajuelita.netlify.app/" target="_blank" rel="noopener">Ver sitio →</a>
+                <div class="ficha-intro">
+                    <p class="caso-tipo">Portal web · Proyecto en equipo</p>
+                    <h2 id="gestion-cultural-titulo">Gestión Cultural Alajuelita</h2>
+                    <p class="ficha-resumen">Portal cultural del cantón de Alajuelita, desarrollado en equipo: historia, sitios emblemáticos, eventos y programas municipales en un solo lugar.</p>
+                    <div class="ficha-acciones"><a class="caso-enlace" href="https://gestioncultural-alajuelita.netlify.app/" target="_blank" rel="noopener">Ver sitio →</a></div>
+                </div>
+            </header>
+            <div class="ficha-historia">
+                <div class="ficha-bloque">
+                    <h3>El reto</h3>
+                    <p>La información cultural del cantón estaba dispersa en redes sociales, sin un sitio donde consultar eventos, programas y la historia de la comunidad.</p>
+                </div>
+                <div class="ficha-bloque">
+                    <h3>Cómo lo resolví</h3>
+                    <p>Un portal con secciones de historia, calendario de eventos y blog, cuyo contenido se guarda en una base de datos para publicarlo desde un panel, sin tocar código.</p>
+                </div>
             </div>
+            <div class="ficha-funciones">
+                <div class="ficha-columna">
+                    <h3>Para los visitantes</h3>
+                    <ul>
+                        <li>Historia y cultura del cantón.</li>
+                        <li>Sitios emblemáticos: la Iglesia, la Cruz y el Parque de Alajuelita.</li>
+                        <li>Calendario de eventos.</li>
+                        <li>Blog de noticias.</li>
+                        <li>Programas municipales con su contacto: Escuela de Música, Escuela de Deportes y Comité de la Persona Joven.</li>
+                    </ul>
+                </div>
+                <div class="ficha-columna">
+                    <h3>Para el administrador</h3>
+                    <ul>
+                        <li>Panel para agregar contenido con título, textos e imagen.</li>
+                        <li>Carga de contenido desde un archivo de Excel.</li>
+                        <li>Eliminación de contenido.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="ficha-bloque">
+                <h3>Tecnología</h3>
+                <ul class="ficha-tecnologia"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li></ul>
+            </div>
+            <a class="ficha-cotizar" href="form.html">Cotizar un proyecto similar →</a>
         </article>
 
-        <article class="caso" id="andreas-body-skin">
-            <figure class="caso-imagen">
-                <img src="assets/img/andrea-body-skin.webp" width="1600" height="906" loading="lazy" alt="Tienda en línea de Andrea's Body Skin">
+        <article class="ficha" id="andreas-body-skin" aria-labelledby="andreas-body-skin-titulo">
+            <header class="ficha-cabecera">
+            <figure class="ficha-imagen">
+                <img src="assets/img/andrea-body-skin.webp" width="1600" height="906" loading="lazy" alt="Tienda en línea de Andrea&#x27;s Body Skin">
             </figure>
-            <div class="caso-texto">
-                <p class="caso-tipo">E-Commerce · Cuidado personal</p>
-                <h2>Andrea's Body Skin</h2>
-                <h3>El problema</h3>
-                <p>Una marca de cuidado personal y estética necesitaba un lugar propio para mostrar y vender sus productos.</p>
-                <h3>La solución</h3>
-                <ul>
-                    <li>Tienda en línea con secciones de productos, servicios, nosotros y contacto.</li>
-                </ul>
-                <a class="caso-enlace" href="https://blackdino1500lx.github.io/Andrea-s-Body-Skin/" target="_blank" rel="noopener">Ver sitio →</a>
+                <div class="ficha-intro">
+                    <p class="caso-tipo">E-Commerce · Proyecto en equipo</p>
+                    <h2 id="andreas-body-skin-titulo">Andrea&#x27;s Body Skin</h2>
+                    <p class="ficha-resumen">Sitio para una marca de cuidado de la piel y estética, desarrollado en equipo: productos, servicios y contacto.</p>
+                    <div class="ficha-acciones"><a class="caso-enlace" href="https://blackdino1500lx.github.io/Andrea-s-Body-Skin/" target="_blank" rel="noopener">Ver sitio →</a></div>
+                </div>
+            </header>
+            <div class="ficha-historia">
+                <div class="ficha-bloque">
+                    <h3>El reto</h3>
+                    <p>La marca dependía de las redes sociales para mostrar lo que ofrece y no tenía un sitio propio donde presentar su catálogo.</p>
+                </div>
+                <div class="ficha-bloque">
+                    <h3>Cómo lo resolví</h3>
+                    <p>Un sitio de cinco páginas con un catálogo de productos por categoría y contacto directo por WhatsApp.</p>
+                </div>
             </div>
+            <div class="ficha-funciones ficha-funciones--una">
+                <div class="ficha-columna">
+                    <h3>Para los visitantes</h3>
+                    <ul>
+                        <li>Productos filtrados por categoría.</li>
+                        <li>Detalle de cada producto en una ventana.</li>
+                        <li>Servicios de belleza y bienestar.</li>
+                        <li>Página sobre la marca.</li>
+                        <li>Contacto directo por WhatsApp.</li>
+                        <li>Diseño adaptado a celular.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="ficha-bloque">
+                <h3>Tecnología</h3>
+                <ul class="ficha-tecnologia"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            </div>
+            <a class="ficha-cotizar" href="form.html">Cotizar un proyecto similar →</a>
         </article>
 
     </div>
@@ -330,6 +594,7 @@
 </footer>
 
 <script type="module" src="assets/js/menu-movil.js?v=3"></script>
+<script type="module" src="assets/js/proyectos-nav.js?v=4"></script>
 <script type="module" src="assets/js/nav-scroll.js?v=3"></script>
 <script type="module" src="assets/js/newTabLoad.js?v=3"></script>
 </body>
