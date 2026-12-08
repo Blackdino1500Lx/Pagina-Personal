@@ -79,8 +79,12 @@
 .ficha li { line-height: 1.7; }
 .ficha p { margin: 0; }
 
-/* Cabecera: imagen + presentación */
+/* Cabecera: imagen + presentación.
+   Es un <header>: anula la altura fija que style.css da a todo header,
+   que en celular hacía que la imagen tapara el tipo de proyecto. */
 .ficha-cabecera {
+    height: auto;
+    padding-top: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;

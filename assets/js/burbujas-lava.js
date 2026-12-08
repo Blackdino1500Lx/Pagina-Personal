@@ -94,8 +94,8 @@ function tocarTarjeta(tarjeta, ev) {
   if (!tarjeta.gotas) return;
   const caja = tarjeta.lienzo.getBoundingClientRect();
   const conTeclado = ev.detail === 0;
-  const x = (ev.clientX - caja.left) * (tarjeta.lienzo.width / caja.width);
-  const y = (ev.clientY - caja.top) * (tarjeta.lienzo.height / caja.height);
+  const x = ev.clientX - caja.left;
+  const y = ev.clientY - caja.top;
   const lejania = (g) => (conTeclado ? -g.r : Math.hypot(g.x - x, g.y - y) - g.r);
   const gota = tarjeta.gotas.slice().sort((a, b) => lejania(a) - lejania(b))[0];
   if (!conTeclado && lejania(gota) > 30) return;
@@ -127,7 +127,12 @@ function crearTarjeta(boton) {
 function actualizarTarjeta(t, dt, tiempo) {
   const w = t.lienzo.clientWidth, h = t.lienzo.clientHeight;
   if (!w || !h) return;
-  if (t.lienzo.width !== w || t.lienzo.height !== h) { t.lienzo.width = w; t.lienzo.height = h; }
+  // El lienzo se dibuja a la densidad real de la pantalla (2x o 3x en celular)
+  // para que las gotas no se vean borrosas; las cuentas siguen en px de CSS.
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const aw = Math.round(w * dpr), ah = Math.round(h * dpr);
+  if (t.lienzo.width !== aw || t.lienzo.height !== ah) { t.lienzo.width = aw; t.lienzo.height = ah; }
+  t.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (!t.gotas) t.gotas = [{ x: w - 90, y: 100, r: 82, vx: -14, vy: 10, espera: 0, fase: Math.random() * 6 }];
   moverGotas(t.gotas, w, h, dt);
   unirGotas(t.gotas, dt);
