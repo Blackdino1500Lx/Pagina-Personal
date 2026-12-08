@@ -1,56 +1,55 @@
 // /assets/js/view-more.js
 
-// Proyectos sin "image" son privados: muestran un panel con candado
-// y su "link" lleva al caso de estudio en proyectos.html.
+// Cada tarjeta abre la ficha del proyecto en proyectos.html (#ficha).
+// Proyectos sin "image" son privados: muestran un panel con candado.
 const projectData = [
     {
         name: "Imperium",
         tag: "E-Commerce",
         description: "Perfumería en línea: catálogo de más de 500 fragancias con filtros, quiz de recomendación y pedidos por WhatsApp.",
         image: "assets/img/imperium.webp",
-        link: "https://imperiumcr.com/"
+        ficha: "imperium"
     },
     {
         name: "Secret Garden",
         tag: "Sitio web + Reservas",
         description: "Estética y Yoshimi Nails en un solo sitio: servicios, productos, carrito y agenda de citas en línea.",
         image: "assets/img/secret-garden.webp",
-        link: "https://sgestetica.beauty/"
+        ficha: "secret-garden"
+    },
+    {
+        name: "TeachNest",
+        tag: "Plataforma educativa",
+        description: "Plataforma para una tutora independiente: alumnos, material privado, prácticas y retroalimentación en un solo lugar.",
+        image: "assets/img/teachnest.webp",
+        ficha: "teachnest"
     },
     {
         name: "OZ — Organizador",
         tag: "Sistema privado",
         description: "Organizador con categorías compartidas, agenda, notas y archivos adjuntos. Cada usuario ve solo lo suyo.",
-        link: "proyectos.html#oz"
+        ficha: "oz"
     },
     {
         name: "2Seller",
         tag: "Sistema privado · PWA",
         description: "App de pedidos para vendedores que funciona sin internet, con clientes, productos y reportes de ventas.",
-        link: "proyectos.html#2seller"
+        ficha: "2seller"
     },
     {
         name: "KerryCare CR",
-        tag: "App Web",
-        description: "Servicios de Belleza y Estética. Gestión de citas, productos y servicios. Plataforma para clientes y administradores.",
+        tag: "Sitio web + Reservas",
+        description: "Estudio de belleza con más de 18 servicios y reservas en línea según los horarios reales.",
         image: "assets/img/kerrycarecr.webp",
-        link: "https://kerrycarecr.com/"
+        ficha: "kerrycare"
     },
     {
         name: "MoonGrow",
         tag: "App Web",
-        description: "Fases lunares y riego inteligente de plantas. Calendario lunar interactivo con recomendaciones de riego según la fase de la luna.",
+        description: "Calendario lunar interactivo con recomendaciones de riego según la fase de la luna.",
         image: "assets/img/moongrow.webp",
-        link: "https://moongrow.edevcr.com/"
-    },
-    {
-        name: "TeachNest",
-        tag: "Plataforma EdTech",
-        description: "Plataforma educativa para docentes independientes: gestión de alumnos, prácticas inteligentes y sandbox de matemáticas.",
-        image: "assets/img/teachnest.webp",
-        link: "https://teachnestcr.com"
+        ficha: "moongrow"
     }
-    
 ];
 
 let projectsLoaded = false;
@@ -59,11 +58,7 @@ const INITIAL_DISPLAY_COUNT = 2;
 function createProjectElement(project) {
     const projectDiv = document.createElement('a');
     projectDiv.className = 'projects-child';
-    projectDiv.href = project.link;
-    if (project.link.startsWith('http')) {
-        projectDiv.target = '_blank';
-        projectDiv.rel = 'noopener';
-    }
+    projectDiv.href = `proyectos.html#${project.ficha}`;
 
     const imagen = project.image
         ? `<div class="child-image vertical-image" style="background-image: url('${project.image}');"></div>`
@@ -77,7 +72,7 @@ function createProjectElement(project) {
         ${imagen}
         <div class="child-info description-container">
             <p class="quicksand-font">${project.description}</p>
-            <span class="project-cta">${project.image ? 'Ver proyecto →' : 'Ver cómo funciona →'}</span>
+            <span class="project-cta">Ver proyecto →</span>
         </div>
     `;
 
