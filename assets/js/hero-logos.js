@@ -8,6 +8,43 @@ function iniciarLogos(c) {
   const color = () => colores[Math.floor(Math.random() * colores.length)];
   let logos = [], previo = 0;
 
+  // Lienzo a la densidad real de la pantalla para que el texto no se vea borroso
+  const densidad = () => Math.min(window.devicePixelRatio || 1, 3);
+
+  // Cada logo se dibuja una vez en un lienzo aparte. El contorno se traza al
+  // doble de grosor y luego se borra el interior de las letras: así queda solo
+  // el borde exterior, parejo, sin las líneas internas donde se cruzan las
+  // piezas de la fuente.
+  const crearSprite = (tam, col) => {
+    const dpr = densidad(), grosor = 1.3, margen = 4;
+    const fuente = '700 ' + tam + 'px Quicksand, sans-serif';
+    ctx.font = fuente;
+    const anchoE = ctx.measureText('E').width;
+    const anchoMas = ctx.measureText('+').width;
+    const ancho = ctx.measureText('E+DEV').width;
+    const w = ancho + margen * 2, h = tam * 1.25 + margen * 2;
+    const lienzo = document.createElement('canvas');
+    lienzo.width = Math.ceil(w * dpr); lienzo.height = Math.ceil(h * dpr);
+    const s = lienzo.getContext('2d');
+    s.scale(dpr, dpr);
+    s.font = fuente;
+    s.textBaseline = 'top';
+    s.lineJoin = 'round';
+    s.lineWidth = grosor * 2;
+    s.strokeStyle = col;
+    s.globalAlpha = 0.6;
+    s.strokeText('E', margen, margen);
+    s.strokeText('DEV', margen + anchoE + anchoMas, margen);
+    s.globalAlpha = 1;
+    s.globalCompositeOperation = 'destination-out';
+    s.fillText('E', margen, margen);
+    s.fillText('DEV', margen + anchoE + anchoMas, margen);
+    s.globalCompositeOperation = 'source-over';
+    s.fillStyle = contraste[col];
+    s.fillText('+', margen + anchoE, margen);
+    return { lienzo: lienzo, w: w, h: h, margen: margen, ancho: ancho };
+  };
+
   const distancia = (otro, x, y) => Math.hypot(otro.x - x, otro.y - y);
 
   const lugarLibre = (l, w, h) => {
@@ -26,6 +63,7 @@ function iniciarLogos(c) {
       tam: azar(24, w < 700 ? 48 : 96), color: color(),
       vida: azar(6, 11), edad: 0, giro: azar(0, 6)
     });
+    l.sprite = crearSprite(l.tam, l.color);
   };
 
   const crearLogos = (w, h) => {
@@ -44,8 +82,7 @@ function iniciarLogos(c) {
     let vx = Math.cos(l.angulo), vy = Math.sin(l.angulo);
     l.x += vx * l.rapidez * dt;
     l.y += vy * l.rapidez * dt;
-    ctx.font = '700 ' + l.tam + 'px Quicksand, sans-serif';
-    const ancho = ctx.measureText('E+DEV').width;
+    const ancho = l.sprite.ancho;
     let reboto = false;
     if (l.x < 0 || l.x > w - ancho) { vx = -vx; l.x = Math.max(0, Math.min(l.x, w - ancho)); reboto = true; }
     if (l.y < 0 || l.y > h - l.tam) { vy = -vy; l.y = Math.max(0, Math.min(l.y, h - l.tam)); reboto = true; }
@@ -54,24 +91,19 @@ function iniciarLogos(c) {
 
   const pintar = (l) => {
     const fundido = quieto ? 1 : Math.pow(Math.sin(Math.PI * Math.min(l.edad / l.vida, 1)), 2);
-    ctx.font = '700 ' + l.tam + 'px Quicksand, sans-serif';
-    ctx.textBaseline = 'top';
-    ctx.globalAlpha = fundido * 0.55;
-    ctx.strokeStyle = l.color;
-    ctx.lineWidth = 1.2;
-    const anchoE = ctx.measureText('E').width;
-    const anchoMas = ctx.measureText('+').width;
-    ctx.strokeText('E', l.x, l.y);
-    ctx.strokeText('DEV', l.x + anchoE + anchoMas, l.y);
+    const sp = l.sprite;
     ctx.globalAlpha = fundido * 0.9;
-    ctx.fillStyle = contraste[l.color];
-    ctx.fillText('+', l.x + anchoE, l.y);
+    ctx.drawImage(sp.lienzo, l.x - sp.margen, l.y - sp.margen, sp.w, sp.h);
     ctx.globalAlpha = 1;
   };
 
   const dibujar = (ms) => {
     const w = c.clientWidth, h = c.clientHeight;
-    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; crearLogos(w, h); }
+    const dpr = densidad();
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); crearLogos(w, h);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const dt = Math.min((ms - previo) / 1000, 0.05);
     previo = ms;
     ctx.clearRect(0, 0, w, h);
@@ -88,5 +120,10 @@ function iniciarLogos(c) {
   requestAnimationFrame(dibujar);
 }
 
+// Se espera a la fuente para que los logos no se preparen con la de reserva
 const lienzoHero = document.getElementById('hero-logos');
-if (lienzoHero) iniciarLogos(lienzoHero);
+if (lienzoHero) {
+  const fuente = document.fonts ? document.fonts.load('700 48px Quicksand') : Promise.resolve();
+  const espera = new Promise((listo) => setTimeout(listo, 2500));
+  Promise.race([fuente, espera]).catch(() => {}).then(() => iniciarLogos(lienzoHero));
+}
