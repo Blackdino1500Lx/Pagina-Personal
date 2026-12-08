@@ -27,7 +27,9 @@
     box-sizing: border-box;
     padding: 0 0.75rem 0 1.5rem;
     border-radius: 999px;
-    background: none;
+    /* !important gana al color en línea que ponía la versión vieja de
+       nav-scroll.js si el navegador aún la tiene en caché. */
+    background: none !important;
 }
 .top::before {
     content: "";
