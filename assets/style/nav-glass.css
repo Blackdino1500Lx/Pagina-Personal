@@ -1,13 +1,14 @@
 /* Barra de navegación de vidrio (estilo Apple).
+   El desenfoque va con valores directos (no var()) porque Safari en iPhone
+   ignora -webkit-backdrop-filter cuando el valor viene de una variable.
    Se carga después de style.css / form-Style.css en todas las páginas.
    El vidrio va en .top::before (y no en .top) para que el menú móvil,
    que se abre debajo de la barra, también pueda desenfocar la página. */
 
 :root {
-    --vidrio-fondo: rgba(245, 255, 250, 0.42);
-    --vidrio-fondo-scroll: rgba(245, 255, 250, 0.62);
+    --vidrio-fondo: rgba(245, 255, 250, 0.3);
+    --vidrio-fondo-scroll: rgba(245, 255, 250, 0.5);
     --vidrio-borde: rgba(255, 255, 255, 0.6);
-    --vidrio-blur: blur(18px) saturate(180%);
     --vidrio-sombra: inset 0 1px 0 rgba(255, 255, 255, 0.75),
         0 8px 32px rgba(51, 30, 54, 0.12);
     --vidrio-sombra-scroll: inset 0 1px 0 rgba(255, 255, 255, 0.8),
@@ -36,8 +37,8 @@
     border-radius: inherit;
     border: 1px solid var(--vidrio-borde);
     background: var(--vidrio-fondo);
-    -webkit-backdrop-filter: var(--vidrio-blur);
-    backdrop-filter: var(--vidrio-blur);
+    -webkit-backdrop-filter: blur(20px) saturate(190%);
+    backdrop-filter: blur(20px) saturate(190%);
     box-shadow: var(--vidrio-sombra);
     transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
@@ -79,8 +80,8 @@
         border-radius: 28px;
         border: 1px solid var(--vidrio-borde);
         background: var(--vidrio-fondo-scroll);
-        -webkit-backdrop-filter: var(--vidrio-blur);
-        backdrop-filter: var(--vidrio-blur);
+        -webkit-backdrop-filter: blur(20px) saturate(190%);
+        backdrop-filter: blur(20px) saturate(190%);
         box-shadow: var(--vidrio-sombra-scroll);
         animation: vidrio-abrir 0.25s ease-out;
     }
